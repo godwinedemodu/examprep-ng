@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacher Dashboard - ExamPrep NG</title>
+  <link rel="stylesheet" href="web-style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <img src="../Asset/Image-1.png" alt="ExamPrep NG" class="logo" />
+      <nav class="nav-list">
+        <a href="./teacher-dashboard.html" class="nav-link active">Dashboard</a>
+        <a href="./subjects.html" class="nav-link">Practice</a>
+        <a href="./submissions.html" class="nav-link">My Quizzes</a>
+        <a href="./analytics.html" class="nav-link">Analytics</a>
+        <a href="../study-plan.html" class="nav-link">Study Plan</a>
+        <a href="./bookmarks.html" class="nav-link">Bookmarks</a>
+        <a href="../profile.html" class="nav-link">Profile</a>
+        <a href="./focus-mode.html" class="nav-link">Settings</a>
+        <a href="./login.html" class="nav-link">Logout</a>
+      </nav>
+    </aside>
+
+    <main class="main-area">
+      <h1 style="font-size: 26px; margin-bottom: 24px;">Welcome Mr Adeola 👋</h1>
+
+      <section class="grid-4" style="margin-bottom: 32px;">
+        <article class="card" style="text-align: center;">
+          <div style="font-size: 26px; color: #0066eb; margin-bottom: 6px;">🏫</div>
+          <p style="font-size: 26px; font-weight: 800;">3</p>
+          <p style="font-size: 13px; color: #475569; font-weight: 600;">Classes</p>
+        </article>
+
+        <article class="card" style="text-align: center;">
+          <div style="font-size: 26px; color: #0066eb; margin-bottom: 6px;">🎓</div>
+          <p style="font-size: 26px; font-weight: 800;">120</p>
+          <p style="font-size: 13px; color: #475569; font-weight: 600;">Students</p>
+        </article>
+
+        <article class="card" style="text-align: center;">
+          <div style="font-size: 26px; color: #0066eb; margin-bottom: 6px;">☑️</div>
+          <p style="font-size: 26px; font-weight: 800;">24</p>
+          <p style="font-size: 13px; color: #475569; font-weight: 600;">Assignments</p>
+        </article>
+
+        <article class="card" style="text-align: center;">
+          <div style="font-size: 26px; color: #0066eb; margin-bottom: 6px;">📄</div>
+          <p style="font-size: 26px; font-weight: 800;">96%</p>
+          <p style="font-size: 13px; color: #475569; font-weight: 600;">Avg Score</p>
+        </article>
+      </section>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 12px; flex-wrap: wrap;">
+        <h2 style="font-size: 18px; color: #0066eb;">Recent Activity</h2>
+        <a href="./submissions.html" class="btn btn-blue" style="width: auto; padding: 12px 24px; border-radius: 99px;">Create Assignment +</a>
+      </div>
+
+      <section style="display: flex; flex-direction: column; gap: 14px;">
+        <article class="card" style="display: flex; justify-content: space-between; align-items: center;">
+          <div style="display: flex; align-items: center; gap: 14px;">
+            <span style="width: 36px; height: 36px; border-radius: 50%; background: #dbeafe; color: #0066eb; display: grid; place-items: center; font-weight: 700;">👤</span>
+            <p style="font-weight: 600;">New submission from Jide A.</p>
+          </div>
+          <span style="font-size: 13px; color: #64748b; font-weight: 600;">2m ago</span>
+        </article>
+
+        <article class="card" style="display: flex; justify-content: space-between; align-items: center;">
+          <div style="display: flex; align-items: center; gap: 14px;">
+            <span style="width: 36px; height: 36px; border-radius: 50%; background: #dcfce7; color: #16a34a; display: grid; place-items: center; font-weight: 700;">👤</span>
+            <p style="font-weight: 600;">Assignment graded: Mathematics</p>
+          </div>
+          <span style="font-size: 13px; color: #64748b; font-weight: 600;">10m ago</span>
+        </article>
+
+        <article class="card" style="display: flex; justify-content: space-between; align-items: center;">
+          <div style="display: flex; align-items: center; gap: 14px;">
+            <span style="width: 36px; height: 36px; border-radius: 50%; background: #fef9c3; color: #ca8a04; display: grid; place-items: center; font-weight: 700;">👤</span>
+            <p style="font-weight: 600;">New class started: SS2</p>
+          </div>
+          <span style="font-size: 13px; color: #64748b; font-weight: 600;">1h ago</span>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="./web-script.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - ExamPrep NG</title>
+  <link rel="stylesheet" href="web-style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <img src="../Asset/Image-1.png" alt="ExamPrep NG" class="logo" />
+      <nav class="nav-list">
+        <a href="./dashboard.html" class="nav-link active">Dashboard</a>
+        <a href="./subjects.html" class="nav-link">Practice</a>
+        <a href="./quiz-result.html" class="nav-link">My Quizzes</a>
+        <a href="./analytics.html" class="nav-link">Analytics</a>
+        <a href="../study-plan.html" class="nav-link">Study Plan</a>
+        <a href="../bookmarks.html" class="nav-link">Bookmarks</a>
+        <a href="../profile.html" class="nav-link">Profile</a>
+        <a href="../focused-mode-settings.html" class="nav-link">Settings</a>
+        <a href="./login.html" class="nav-link">Logout</a>
+      </nav>
+    </aside>
+
+    <main class="main-area">
+      <p style="font-size: 13px; color: #0066eb; margin-bottom: 6px;">Home / Progress</p>
+      <h1 style="font-size: 28px; margin-bottom: 4px;">Your Progress</h1>
+      <p id="welcome-text" style="color: #475569; margin-bottom: 24px;">Track your learning journey, Ada.</p>
+
+      <section class="grid-4" style="margin-bottom: 24px;">
+        <article class="card" style="background: #03154b; color: #fff; border: none;">
+          <p style="font-size: 14px; opacity: 0.9;">Overall Progress</p>
+          <p style="font-size: 32px; font-weight: 800; margin: 10px 0;">70% 🏆</p>
+          <div style="height: 8px; background: #1e3a8a; border-radius: 99px; overflow: hidden;">
+            <div style="width: 70%; height: 100%; background: #22c55e;"></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <p style="font-size: 14px; font-weight: 600;">Practice Done</p>
+          <p style="font-size: 30px; font-weight: 800; margin: 8px 0;">12/20</p>
+          <p style="font-size: 13px; color: #64748b;">8 practices to go</p>
+        </article>
+
+        <article class="card">
+          <p style="font-size: 14px; font-weight: 600;">Avg Score</p>
+          <p style="font-size: 30px; font-weight: 800; margin: 8px 0;">65</p>
+          <p style="font-size: 13px; color: #64748b;">Across your practices</p>
+        </article>
+
+        <article class="card">
+          <p style="font-size: 14px; font-weight: 600;">Day Streak</p>
+          <p style="font-size: 30px; font-weight: 800; margin: 8px 0;">7</p>
+          <p style="font-size: 13px; color: #64748b;">Keep the momentum</p>
+        </article>
+      </section>
+
+      <section class="grid-2">
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <article class="card">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+              <div>
+                <h2 style="font-size: 17px;">Performance Trend</h2>
+                <p style="font-size: 13px; color: #64748b;">Average practice score · This week</p>
+              </div>
+              <span style="color: #0066eb; font-weight: 700; font-size: 14px;">Latest: 80%</span>
+            </div>
+            <svg viewBox="0 0 320 110" style="width: 100%; height: 120px;">
+              <polyline fill="none" stroke="#0066eb" stroke-width="3" points="20,75 68,62 116,68 164,52 212,60 260,40 305,34" />
+              <circle cx="20" cy="75" r="4" fill="#0066eb" />
+              <circle cx="164" cy="52" r="4" fill="#0066eb" />
+              <circle cx="305" cy="34" r="4" fill="#0066eb" />
+            </svg>
+            <div style="display: flex; justify-content: space-between; font-size: 12px; color: #64748b;">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+          </article>
+
+          <article class="card" style="background: #eff6ff; border-color: #bfdbfe;">
+            <p style="font-size: 12px; color: #0066eb; font-weight: 700;">Your next step</p>
+            <h3 style="font-size: 18px; margin: 4px 0;">Give Biology a boost</h3>
+            <p style="font-size: 14px; color: #334155; margin-bottom: 14px;">Your Biology score is 40%. A little practice can help.</p>
+            <a href="./practice.html" class="btn btn-blue" style="width: auto; padding: 10px 22px; border-radius: 10px;">Practice Biology →</a>
+          </article>
+        </div>
+
+        <article class="card">
+          <h2 style="font-size: 17px; margin-bottom: 4px;">Subject Performance</h2>
+          <p style="font-size: 13px; color: #64748b; margin-bottom: 18px;">Find your strengths and focus areas</p>
+
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 6px;">
+                <span>Mathematics</span><span>78%</span>
+              </div>
+              <div style="height: 8px; background: #e2e8f0; border-radius: 99px;"><div style="width: 78%; height: 100%; background: #0066eb; border-radius: 99px;"></div></div>
+            </div>
+
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 6px;">
+                <span>English Language</span><span>85%</span>
+              </div>
+              <div style="height: 8px; background: #e2e8f0; border-radius: 99px;"><div style="width: 85%; height: 100%; background: #0066eb; border-radius: 99px;"></div></div>
+            </div>
+
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 6px;">
+                <span>Physics</span><span>68%</span>
+              </div>
+              <div style="height: 8px; background: #e2e8f0; border-radius: 99px;"><div style="width: 68%; height: 100%; background: #0066eb; border-radius: 99px;"></div></div>
+            </div>
+
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 6px;">
+                <span>Chemistry</span><span>80%</span>
+              </div>
+              <div style="height: 8px; background: #e2e8f0; border-radius: 99px;"><div style="width: 80%; height: 100%; background: #0066eb; border-radius: 99px;"></div></div>
+            </div>
+
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 6px;">
+                <span>Biology</span><span>40%</span>
+              </div>
+              <div style="height: 8px; background: #e2e8f0; border-radius: 99px;"><div style="width: 40%; height: 100%; background: #f59e0b; border-radius: 99px;"></div></div>
+            </div>
+          </div>
+
+          <p style="font-size: 12px; color: #64748b; margin-top: 18px;">Biology needs the most attention</p>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="./web-script.js"></script>
+</body>
+</html>

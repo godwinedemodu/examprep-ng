@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Users - ExamPrep NG</title>
+  <link rel="stylesheet" href="web-style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <img src="../Asset/Image-1.png" alt="ExamPrep NG" class="logo" />
+      <nav class="nav-list">
+        <a href="./admin-dashboard.html" class="nav-link active">Dashboard</a>
+        <a href="./manage-users.html" class="nav-link">Practice</a>
+        <a href="./submissions.html" class="nav-link">My Quizzes</a>
+        <a href="./analytics.html" class="nav-link">Analytics</a>
+        <a href="../study-plan.html" class="nav-link">Study Plan</a>
+        <a href="./bookmarks.html" class="nav-link">Bookmarks</a>
+        <a href="../profile.html" class="nav-link">Profile</a>
+        <a href="./focus-mode.html" class="nav-link">Settings</a>
+        <a href="./login.html" class="nav-link">Logout</a>
+      </nav>
+    </aside>
+
+    <main class="main-area">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 12px; flex-wrap: wrap;">
+        <h1 style="font-size: 24px;">Manage users</h1>
+        <button type="button" class="btn btn-blue" style="width: auto; padding: 12px 24px;">+ Invite User</button>
+      </div>
+
+      <div style="display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap;">
+        <button type="button" class="btn btn-outline" style="width: auto; padding: 10px 26px; color: #0066eb; border-color: #93c5fd;">Students</button>
+        <button type="button" class="btn btn-outline" style="width: auto; padding: 10px 26px;">Teachers</button>
+        <button type="button" class="btn btn-outline" style="width: auto; padding: 10px 26px;">Admins</button>
+      </div>
+
+      <section style="display: flex; flex-direction: column; gap: 12px;">
+        <header class="card" style="background: #eff6ff; display: grid; grid-template-columns: 1.2fr 2fr 1fr 1fr 0.8fr; font-weight: 700; padding: 14px 20px;">
+          <span>Name</span><span>Email</span><span>Role</span><span>Status</span><span>Action</span>
+        </header>
+
+        <article class="card" style="display: grid; grid-template-columns: 1.2fr 2fr 1fr 1fr 0.8fr; align-items: center; padding: 14px 20px;">
+          <strong>Jide A.</strong>
+          <span>jide@examprep.ng</span>
+          <span><span style="background: #fef9c3; color: #854d0e; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;">Student</span></span>
+          <span><span style="background: #eff6ff; color: #0066eb; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;">Active</span></span>
+          <span style="color: #0066eb; font-weight: 800; cursor: pointer;">•••</span>
+        </article>
+
+        <article class="card" style="display: grid; grid-template-columns: 1.2fr 2fr 1fr 1fr 0.8fr; align-items: center; padding: 14px 20px;">
+          <strong>Mrs Brown</strong>
+          <span>brown@examprep.ng</span>
+          <span><span style="background: #fef9c3; color: #854d0e; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;">Teacher</span></span>
+          <span><span style="background: #eff6ff; color: #0066eb; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;">Active</span></span>
+          <span style="color: #0066eb; font-weight: 800; cursor: pointer;">•••</span>
+        </article>
+
+        <article class="card" style="display: grid; grid-template-columns: 1.2fr 2fr 1fr 1fr 0.8fr; align-items: center; padding: 14px 20px;">
+          <strong>Mr Jeffrey</strong>
+          <span>jeffrey@examprep.ng</span>
+          <span><span style="background: #fef9c3; color: #854d0e; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;">Admin</span></span>
+          <span><span style="background: #eff6ff; color: #0066eb; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;">Active</span></span>
+          <span style="color: #0066eb; font-weight: 800; cursor: pointer;">•••</span>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="./web-script.js"></script>
+</body>
+</html>

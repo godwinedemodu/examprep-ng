@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome Back - ExamPrep NG</title>
+  <link rel="stylesheet" href="web-style.css" />
+</head>
+<body>
+  <main class="auth-split">
+    <section class="brand-pane">
+        <div class="hero-art">
+            <img src="../Asset/image 2.png" alt="Students studying" />
+        </div>
+    </section>
+    <section class="form-pane">
+      <div class="auth-box">
+        <h1 class="navy">Welcome Back!</h1>
+        <p class="sub">Sign in to continue your learning journey</p>
+
+        <form id="login-form">
+          <label class="input-row">
+            <span>✉</span>
+            <input type="email" name="email" placeholder="Email Address" required />
+          </label>
+          <label class="input-row">
+            <span>🔒</span>
+            <input type="password" name="password" placeholder="Password" required />
+          </label>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; font-size: 14px; margin-bottom: 22px;">
+            <label style="display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer;">
+              <input type="checkbox" name="remember" /> Remember Me
+            </label>
+            <a href="../forgot-password.html" style="color: #0066eb; font-weight: 700; text-decoration: none;">Forget Password?</a>
+          </div>
+
+          <button type="submit" class="btn btn-blue">Sign In</button>
+
+          <p style="text-align: center; font-size: 13px; color: #64748b; margin: 18px 0;">or continue with</p>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px;">
+            <button type="button" class="btn btn-outline" style="border-radius: 12px; padding: 12px;">G Google</button>
+            <button type="button" class="btn btn-outline" style="border-radius: 12px; padding: 12px;"> Apple</button>
+          </div>
+
+          <p style="text-align: center; font-size: 14px;">
+            Don't have an account? <a href="./signup.html" style="color: #0066eb; font-weight: 700;">Sign Up</a>
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script src="web-script.js"></script>
+</body>
+</html>

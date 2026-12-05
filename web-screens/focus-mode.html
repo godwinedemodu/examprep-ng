@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Focus Mode - ExamPrep NG</title>
+  <link rel="stylesheet" href="web-style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <img src="../Asset/Image-1.png" alt="ExamPrep NG" class="logo" />
+      <nav class="nav-list">
+        <a href="./dashboard.html" class="nav-link">Dashboard</a>
+        <a href="./subjects.html" class="nav-link">Practice</a>
+        <a href="./quiz-result.html" class="nav-link">My Quizzes</a>
+        <a href="./analytics.html" class="nav-link">Analytics</a>
+        <a href="../study-plan.html" class="nav-link">Study Plan</a>
+        <a href="./bookmarks.html" class="nav-link">Bookmarks</a>
+        <a href="../profile.html" class="nav-link">Profile</a>
+        <a href="./focus-mode.html" class="nav-link active">Settings</a>
+        <a href="./login.html" class="nav-link">Logout</a>
+      </nav>
+    </aside>
+
+    <main class="main-area" style="background: linear-gradient(160deg, #03154b 0%, #0066eb 100%); color: #fff; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 48px 32px;">
+      <div style="display: flex; align-items: center; justify-content: center; gap: 64px; flex-wrap: wrap; margin: auto 0;">
+        <div style="text-align: center;">
+          <div style="width: 240px; height: 240px; border-radius: 50%; border: 10px solid #93c5fd; display: grid; place-items: center; margin: 0 auto 28px;">
+            <div>
+              <strong id="focus-clock" style="font-size: 44px; display: block;">25:00</strong>
+              <span style="font-size: 16px; font-weight: 600;">Focus Time</span>
+            </div>
+          </div>
+          <button type="button" id="start-focus-btn" class="btn" style="background: #fff; color: #0066eb; border-radius: 20px; padding: 16px 36px; font-size: 18px;">▶ Start Focus</button>
+        </div>
+
+        <ul style="list-style: none; display: flex; flex-direction: column; gap: 26px; font-size: 20px; font-weight: 700;">
+          <li>🚫 &nbsp;No Distractions</li>
+          <li>⛶ &nbsp;Full Screen</li>
+          <li>🎯 &nbsp;Stay Focus</li>
+        </ul>
+      </div>
+
+      <p style="font-size: 20px; font-weight: 700; text-align: center;">Focus today, excel tomorrow</p>
+    </main>
+  </div>
+  <script src="./web-script.js"></script>
+</body>
+</html>

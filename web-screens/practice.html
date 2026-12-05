@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Practice Quiz - ExamPrep NG</title>
+  <link rel="stylesheet" href="web-style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <img src="../Asset/Image-1.png" alt="ExamPrep NG" class="logo" />
+      <nav class="nav-list">
+        <a href="./dashboard.html" class="nav-link">Dashboard</a>
+        <a href="./subjects.html" class="nav-link active">Practice</a>
+        <a href="./quiz-result.html" class="nav-link">My Quizzes</a>
+        <a href="./analytics.html" class="nav-link">Analytics</a>
+        <a href="../study-plan.html" class="nav-link">Study Plan</a>
+        <a href="../bookmarks.html" class="nav-link">Bookmarks</a>
+        <a href="../profile.html" class="nav-link">Profile</a>
+        <a href="../focused-mode-settings.html" class="nav-link">Settings</a>
+        <a href="./login.html" class="nav-link">Logout</a>
+      </nav>
+    </aside>
+
+    <main class="main-area">
+      <header class="card" style="display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; margin-bottom: 32px;">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <a href="./subjects.html" style="text-decoration: none; font-size: 20px; color: #03154b;">←</a>
+          <strong>Question 1 of 10</strong>
+        </div>
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <span id="practice-timer" style="font-weight: 700;">⏱ 00:14:33</span>
+          <button type="button" id="pause-btn" class="btn btn-blue" style="width: auto; padding: 8px 18px; font-size: 14px;">Pause</button>
+        </div>
+      </header>
+
+      <section class="grid-2" style="align-items: start;">
+        <div>
+          <h1 style="font-size: 20px; line-height: 1.5; margin-bottom: 24px;">
+            What is the value of x in<br />2x + 3 = 11?
+          </h1>
+
+          <div id="quiz-options" style="display: flex; flex-direction: column; gap: 14px;">
+            <button type="button" class="card quiz-opt" data-correct="false" style="display: flex; align-items: center; gap: 14px; text-align: left; cursor: pointer; padding: 14px 18px;">
+              <span style="width: 28px; height: 28px; border-radius: 50%; border: 1px solid #94a3b8; display: grid; place-items: center; font-weight: 700;">A</span>
+              <strong>2</strong>
+            </button>
+
+            <button type="button" class="card quiz-opt" data-correct="false" style="display: flex; align-items: center; gap: 14px; text-align: left; cursor: pointer; padding: 14px 18px;">
+              <span style="width: 28px; height: 28px; border-radius: 50%; border: 1px solid #94a3b8; display: grid; place-items: center; font-weight: 700;">B</span>
+              <strong>3</strong>
+            </button>
+
+            <button type="button" class="card quiz-opt" data-correct="true" style="display: flex; align-items: center; gap: 14px; text-align: left; cursor: pointer; padding: 14px 18px;">
+              <span style="width: 28px; height: 28px; border-radius: 50%; border: 1px solid #94a3b8; display: grid; place-items: center; font-weight: 700;">C</span>
+              <strong>4</strong>
+            </button>
+
+            <button type="button" class="card quiz-opt" data-correct="false" style="display: flex; align-items: center; gap: 14px; text-align: left; cursor: pointer; padding: 14px 18px;">
+              <span style="width: 28px; height: 28px; border-radius: 50%; border: 1px solid #94a3b8; display: grid; place-items: center; font-weight: 700;">D</span>
+              <strong>5</strong>
+            </button>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; justify-content: space-between; min-height: 340px;">
+          <article id="feedback-panel" class="card" style="background: #fee2e2; border-color: #fecaca;">
+            <h2 id="feedback-title" style="color: #dc2626; font-size: 20px; margin-bottom: 8px;">✖ Incorrect!</h2>
+            <p style="font-size: 15px; font-weight: 600; padding-bottom: 12px; border-bottom: 1px solid #fca5a5; margin-bottom: 12px;">
+              The correct answer is C: 4.
+            </p>
+            <p style="color: #0066eb; font-weight: 700; margin-bottom: 6px;">💡 Why?</p>
+            <p style="font-size: 14px; font-weight: 600; line-height: 1.6;">
+              2x + 3 = 11<br />
+              2x = 11 − 3 = 8<br />
+              x = 8 ÷ 2 = 4
+            </p>
+          </article>
+
+          <a href="./quiz-result.html" class="btn btn-blue" style="margin-top: 24px;">Next Question →</a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="./web-script.js"></script>
+</body>
+</html>

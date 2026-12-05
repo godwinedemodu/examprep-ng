@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - ExamPrep NG</title>
+  <link rel="stylesheet" href="web-style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <img src="../Asset/Image-1.png" alt="ExamPrep NG" class="logo" />
+      <nav class="nav-list">
+        <a href="./admin-dashboard.html" class="nav-link active">Dashboard</a>
+        <a href="./manage-users.html" class="nav-link">Practice</a>
+        <a href="./submissions.html" class="nav-link">My Quizzes</a>
+        <a href="./analytics.html" class="nav-link">Analytics</a>
+        <a href="../study-plan.html" class="nav-link">Study Plan</a>
+        <a href="./bookmarks.html" class="nav-link">Bookmarks</a>
+        <a href="../profile.html" class="nav-link">Profile</a>
+        <a href="./focus-mode.html" class="nav-link">Settings</a>
+        <a href="./login.html" class="nav-link">Logout</a>
+      </nav>
+    </aside>
+
+    <main class="main-area">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+        <h1 style="font-size: 26px;">Admin Dashboard</h1>
+        <a href="./manage-users.html" class="btn btn-blue" style="width: auto; padding: 10px 20px; border-radius: 12px;">Manage Users →</a>
+      </div>
+
+      <section class="grid-4" style="margin-bottom: 28px;">
+        <article class="card" style="text-align: center;">
+          <div style="font-size: 24px; color: #0066eb; margin-bottom: 6px;">👤</div>
+          <p style="font-size: 26px; font-weight: 800;">12,500</p>
+          <p style="font-size: 13px; color: #475569; font-weight: 600;">Total Users</p>
+        </article>
+
+        <article class="card" style="text-align: center;">
+          <div style="font-size: 24px; color: #0066eb; margin-bottom: 6px;">🏫</div>
+          <p style="font-size: 26px; font-weight: 800;">320</p>
+          <p style="font-size: 13px; color: #475569; font-weight: 600;">Teachers</p>
+        </article>
+
+        <article class="card" style="text-align: center;">
+          <div style="font-size: 24px; color: #0066eb; margin-bottom: 6px;">👥</div>
+          <p style="font-size: 26px; font-weight: 800;">11,450</p>
+          <p style="font-size: 13px; color: #475569; font-weight: 600;">Students</p>
+        </article>
+
+        <article class="card" style="text-align: center;">
+          <div style="font-size: 24px; color: #22c55e; margin-bottom: 6px;">✔</div>
+          <p style="font-size: 26px; font-weight: 800;">99.9%</p>
+          <p style="font-size: 13px; color: #475569; font-weight: 600;">Uptime</p>
+        </article>
+      </section>
+
+      <section class="grid-2" style="align-items: start;">
+        <article class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+            <h2 style="font-size: 15px; color: #0066eb;">📈 Performance Trend</h2>
+            <span style="background: #0066eb; color: #fff; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 99px;">82%</span>
+          </div>
+          <svg viewBox="0 0 320 110" style="width: 100%; height: 130px;">
+            <polyline fill="none" stroke="#0066eb" stroke-width="3" points="20,70 68,58 116,64 164,50 212,56 260,38 305,42" />
+            <circle cx="20" cy="70" r="4" fill="#0066eb" />
+            <circle cx="164" cy="50" r="4" fill="#0066eb" />
+            <circle cx="305" cy="42" r="4" fill="#0066eb" />
+          </svg>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; color: #64748b;">
+            <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2 style="font-size: 17px; margin-bottom: 16px;">Recent Activities</h2>
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span style="width: 30px; height: 30px; border-radius: 50%; background: #dbeafe; color: #0066eb; display: grid; place-items: center;">👤</span>
+              <span style="font-size: 14px; font-weight: 600;">New teacher registered</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span style="width: 30px; height: 30px; border-radius: 50%; background: #dcfce7; color: #16a34a; display: grid; place-items: center;">👤</span>
+              <span style="font-size: 14px; font-weight: 600;">New school added</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span style="width: 30px; height: 30px; border-radius: 50%; background: #dcfce7; color: #16a34a; display: grid; place-items: center;">👤</span>
+              <span style="font-size: 14px; font-weight: 600;">Payment received</span>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="./web-script.js"></script>
+</body>
+</html>

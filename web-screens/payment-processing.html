@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Processing Payment - ExamPrep NG</title>
+  <link rel="stylesheet" href="web-style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <img src="../Asset/Image-1.png" alt="ExamPrep NG" class="logo" />
+      <nav class="nav-list">
+        <a href="./dashboard.html" class="nav-link">Dashboard</a>
+        <a href="./subjects.html" class="nav-link">Practice</a>
+        <a href="./quiz-result.html" class="nav-link">My Quizzes</a>
+        <a href="./analytics.html" class="nav-link">Analytics</a>
+        <a href="../study-plan.html" class="nav-link">Study Plan</a>
+        <a href="./go-premium.html" class="nav-link active">Payment</a>
+        <a href="../profile.html" class="nav-link">Profile</a>
+        <a href="./focus-mode.html" class="nav-link">Settings</a>
+        <a href="./login.html" class="nav-link">Logout</a>
+      </nav>
+    </aside>
+
+    <main class="main-area" style="display: grid; place-items: center; text-align: center;">
+      <section style="max-width: 560px; width: 100%;">
+        <div style="width: 140px; height: 96px; background: #2563eb; border: 2px solid #03154b; border-radius: 12px; margin: 0 auto 24px; position: relative; overflow: hidden;">
+          <div style="height: 22px; border-bottom: 2px solid #03154b; background: #3b82f6;"></div>
+          <div style="width: 28px; height: 3px; background: #fff; position: absolute; bottom: 14px; right: 16px;"></div>
+        </div>
+
+        <h1 style="font-size: 26px; margin-bottom: 6px;">Processing Payment...</h1>
+        <p style="font-size: 14px; color: #334155; font-weight: 600; margin-bottom: 32px;">
+          Please wait while we securely process your payment.
+        </p>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; max-width: 420px; margin: 0 auto 32px; font-size: 13px; font-weight: 700;">
+          <div>
+            <span style="width: 28px; height: 28px; border-radius: 50%; background: #0066eb; color: #fff; display: grid; place-items: center; margin: 0 auto 6px;">✔</span>
+            <span>Payment Details</span>
+          </div>
+          <div style="flex: 1; height: 2px; background: #0066eb; margin: 0 8px 20px;"></div>
+          <div>
+            <span style="width: 28px; height: 28px; border-radius: 50%; border: 2px solid #0066eb; color: #0066eb; display: grid; place-items: center; margin: 0 auto 6px;">↻</span>
+            <span>Processing</span>
+          </div>
+          <div style="flex: 1; height: 2px; background: #cbd5e1; margin: 0 8px 20px;"></div>
+          <div>
+            <span style="width: 28px; height: 28px; border-radius: 50%; border: 2px solid #94a3b8; color: #94a3b8; display: grid; place-items: center; margin: 0 auto 6px;">⊘</span>
+            <span>Confirmation</span>
+          </div>
+        </div>
+
+        <div class="card" style="background: #f8fafc; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 13px; font-weight: 600;">
+          <span style="width: 22px; height: 22px; border-radius: 50%; background: #0066eb; color: #fff; display: grid; place-items: center; font-weight: 800;">!</span>
+          <span>This may take a few seconds. Please do not close this page.</span>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="./web-script.js"></script>
+</body>
+</html>

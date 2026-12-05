@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Completed - ExamPrep NG</title>
+  <link rel="stylesheet" href="web-style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <img src="../Asset/Image-1.png" alt="ExamPrep NG" class="logo" />
+      <nav class="nav-list">
+        <a href="./dashboard.html" class="nav-link">Dashboard</a>
+        <a href="./subjects.html" class="nav-link">Practice</a>
+        <a href="./quiz-result.html" class="nav-link active">My Quizzes</a>
+        <a href="./analytics.html" class="nav-link">Analytics</a>
+        <a href="../study-plan.html" class="nav-link">Study Plan</a>
+        <a href="../bookmarks.html" class="nav-link">Bookmarks</a>
+        <a href="../profile.html" class="nav-link">Profile</a>
+        <a href="../focused-mode-settings.html" class="nav-link">Settings</a>
+        <a href="./login.html" class="nav-link">Logout</a>
+      </nav>
+    </aside>
+
+    <main class="main-area" style="display: grid; place-items: center; text-align: center;">
+      <section style="max-width: 480px; width: 100%;">
+        <div style="font-size: 72px; margin-bottom: 12px;">🏆</div>
+        <h1 style="font-size: 32px; margin-bottom: 4px;">Quiz Completed!</h1>
+        <p id="score-heading" style="font-size: 22px; font-weight: 800; margin-bottom: 24px;">You Scored 80%</p>
+
+        <svg width="84" height="84" viewBox="0 0 84 84" style="margin: 0 auto 24px; display: block;">
+          <circle cx="42" cy="42" r="34" fill="none" stroke="#dbeafe" stroke-width="7" />
+          <circle cx="42" cy="42" r="34" fill="none" stroke="#0066eb" stroke-width="7" stroke-dasharray="214" stroke-dashoffset="42" stroke-linecap="round" transform="rotate(-90 42 42)" />
+          <text x="42" y="47" text-anchor="middle" font-size="14" font-weight="800" fill="#0066eb">80%</text>
+        </svg>
+
+        <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 28px;">
+          <span class="card" style="padding: 8px 16px; border-radius: 99px; font-size: 13px; font-weight: 700;">Correct: 8</span>
+          <span class="card" style="padding: 8px 16px; border-radius: 99px; font-size: 13px; font-weight: 700;">Incorrect: 2</span>
+          <span class="card" style="padding: 8px 16px; border-radius: 99px; font-size: 13px; font-weight: 700;">Time: 6m 12s</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+          <a href="../review-answers.html" class="btn btn-blue">Review Answers</a>
+          <a href="./dashboard.html" class="btn btn-outline">Back to Dashboard</a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="./web-script.js"></script>
+</body>
+</html>

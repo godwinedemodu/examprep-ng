@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verify Email - ExamPrep NG</title>
+  <link rel="stylesheet" href="web-style.css" />
+</head>
+<body>
+  <main class="auth-split">
+    <section class="brand-pane">
+        <div class="hero-art">
+            <img src="../Asset/image 2.png" alt="Students studying" />
+        </div>
+    </section>
+
+    <section class="form-pane">
+      <a href="./login.html" class="top-login-pill">Log in</a>
+
+      <div class="auth-box" style="text-align: center;">
+        <h1 class="navy">Enter Verification Code</h1>
+        <p class="sub">We have sent a 6-digit code to your email</p>
+
+        <form id="otp-form" class="card">
+          <div class="otp-row">
+            <input type="text" maxlength="1" inputmode="numeric" aria-label="Digit 1" required />
+            <input type="text" maxlength="1" inputmode="numeric" aria-label="Digit 2" required />
+            <input type="text" maxlength="1" inputmode="numeric" aria-label="Digit 3" required />
+            <input type="text" maxlength="1" inputmode="numeric" aria-label="Digit 4" required />
+            <input type="text" maxlength="1" inputmode="numeric" aria-label="Digit 5" required />
+            <input type="text" maxlength="1" inputmode="numeric" aria-label="Digit 6" required />
+          </div>
+
+          <p style="font-size: 13px; color: #334155; margin-bottom: 22px;">
+            ⏱ If you haven't received the OTP please click on resend after 30s.
+          </p>
+
+          <button type="submit" class="btn btn-navy" style="margin-bottom: 12px;">Verify Email</button>
+          <button type="button" id="resend-otp-btn" class="btn btn-outline">Resend (30 sec)</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script src="./web-script.js"></script>
+</body>
+</html>
