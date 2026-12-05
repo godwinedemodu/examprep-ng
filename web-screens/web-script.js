@@ -31,35 +31,74 @@ function redirectByRole(role) {
 document.addEventListener("DOMContentLoaded", () => {
   const token = localStorage.getItem("examprep_token");
 
-  // 1. SIGN UP -> POST /auth/register
-  const signupForm = document.getElementById("signup-form");
-  if (signupForm) {
+ // 1. SIGN UP -> POST /auth/register
+
+const signupForm = document.getElementById("signup-form");
+
+if (signupForm) {
     signupForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const btn = signupForm.querySelector("button[type='submit']");
-      const full_name = (signupForm.full_name?.value || signupForm.username?.value || "").trim();
-      const email = signupForm.email?.value.trim();
-      const password = signupForm.password?.value;
-      const phone = signupForm.phone?.value.trim();
-      const role = signupForm.role?.value || "student";
+        e.preventDefault();
 
-      const payload = { full_name, email, password, role };
-      if (phone) payload.phone = phone;
+        const btn = signupForm.querySelector("button[type='submit']");
 
-      try {
-        if (btn) { btn.disabled = true; btn.textContent = "Creating account..."; }
-        await apiRequest("/auth/register", "POST", payload);
+        const full_name = (
+            signupForm.full_name?.value ||
+            signupForm.username?.value ||
+            ""
+        ).trim();
 
-        localStorage.setItem("examprep_pending_email", email);
-        localStorage.setItem("examprep_user", full_name);
-        window.location.href = "./verify-email.html";
-      } catch (err) {
-        alert(err.message);
-      } finally {
-        if (btn) { btn.disabled = false; btn.textContent = "Create Account"; }
-      }
+        const email = signupForm.email?.value.trim();
+        const password = signupForm.password?.value;
+        const phone = signupForm.phone?.value.trim();
+        const role = signupForm.role?.value || "student";
+
+        const payload = {
+            full_name,
+            email,
+            password,
+            role
+        };
+
+        if (phone) payload.phone = phone;
+
+        try {
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = "Creating account...";
+            }
+
+            const res = await apiRequest(
+                "/auth/register",
+                "POST",
+                payload
+            );
+
+            localStorage.setItem("examprep_pending_email", email);
+            localStorage.setItem("examprep_user", full_name);
+
+            if (res.data?.email_sent === false) {
+                alert(
+                    "Your account was created, but the verification email could not be sent. Please try resending your code in a few minutes."
+                );
+            } else {
+                alert(
+                    "Account created! Check your email for your 6-digit verification code."
+                );
+            }
+
+            window.location.href = "./verify-email.html";
+
+        } catch (err) {
+            alert(err.message);
+
+        } finally {
+            if (btn) {
+                btn.disabled = false;
+                btn.textContent = "Create Account";
+            }
+        }
     });
-  }
+}
 
   // 2. OTP AUTO-ADVANCE + VERIFY -> POST /auth/verify-otp + RESEND -> POST /auth/resend-otp
   const otpInputs = document.querySelectorAll(".otp-row input");

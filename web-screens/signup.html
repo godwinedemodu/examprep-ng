@@ -19,25 +19,33 @@
         <h1>Create Account</h1>
         <p class="sub">Join us today and start your preparation.</p>
 
-        <form id="signup-form" class="card">
-          <label class="input-row">
-            <span>✉</span>
-            <input type="email" name="email" placeholder="Email Address" required />
-          </label>
-          <label class="input-row">
-            <span>👤</span>
-            <input type="text" name="username" placeholder="Username" required />
-          </label>
-          <label class="input-row">
-            <span>🔒</span>
-            <input type="password" name="password" placeholder="Password" minlength="8" required />
-          </label>
-          <p style="font-size: 13px; color: #0066eb; margin-bottom: 18px;">Must be at least 8 characters</p>
-          <button type="submit" class="btn btn-blue">Create Account</button>
-          <p style="text-align: center; font-size: 14px; margin-top: 16px;">
-            I already have an account? <a href="./login.html" style="color: #0066eb; font-weight: 700;">Log in</a>
-          </p>
-        </form>
+       <form id="signup-form" class="card">
+    <label class="input-row">
+        <span>✉</span>
+        <input type="email" name="email" placeholder="Email Address" required />
+    </label>
+
+    <label class="input-row">
+        <span>👤</span>
+        <input type="text" name="full_name" placeholder="Full Name" required />
+    </label>
+
+    <label class="input-row">
+        <span>🔒</span>
+        <input type="password" name="password" placeholder="Password" minlength="8" required />
+    </label>
+
+    <p style="font-size: 13px; color: #0066eb; margin-bottom: 18px;">
+        Must be at least 8 characters
+    </p>
+
+    <button type="submit" class="btn btn-blue">Create Account</button>
+
+    <p style="text-align: center; font-size: 14px; margin-top: 16px;">
+        I already have an account?
+        <a href="./login.html" style="color: #0066eb; font-weight: 700;">Log in</a>
+    </p>
+</form>
       </div>
     </section>
   </main>
