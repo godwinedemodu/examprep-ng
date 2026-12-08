@@ -363,7 +363,7 @@ body {
   font-weight: 700;
 }
 
-.quiz-opt:hover { border-color: #0066eb; }
+.quiz-opt:not(:disabled):hover { border-color: #0066eb; }
 .quiz-opt:disabled { cursor: default; }
 .quiz-opt.selected { border-color: #0066eb; background: #eff6ff; }
 .quiz-opt.selected .opt-letter { background: #0066eb; color: #fff; border-color: #0066eb; }

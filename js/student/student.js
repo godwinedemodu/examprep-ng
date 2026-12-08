@@ -137,3 +137,21 @@ function applyFocusMode() {
     document.body.classList.add("focus-on");
   }
 }
+
+// read only question, for the question bank and bookmarks
+function browseCardHtml(q, topLine, bookmarkText) {
+  return `
+    <p class="muted" style="margin-bottom: 8px;">${topLine}</p>
+    <h2 style="font-size: 17px; line-height: 1.5; margin-bottom: 14px;">${escapeHtml(q.stem_text)}</h2>
+    ${optionsHtml(q)}
+    <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px;">
+      <button type="button" class="link-btn bookmark-btn">${bookmarkText}</button>
+      <button type="button" class="link-btn report-open">⚑ Report a problem</button>
+      ${q.topic ? `<a class="link-btn" style="text-decoration: none;" href="/student/practice.html?subject_id=${q.subject._id}&topic_id=${q.topic._id}">Practise this topic →</a>` : ""}
+    </div>
+    ${reportFormHtml()}`;
+}
+
+function disableOptions(card) {
+  card.querySelectorAll(".quiz-opt").forEach(function (b) { b.disabled = true; });
+}

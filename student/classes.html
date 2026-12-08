@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classes - ExamPrep NG</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="/Asset/examprep-logo.png" />
+  <script src="/js/common.js"></script>
+  <script>requireRole("student");</script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-area">
+      <p class="page-crumb">Home / Classes</p>
+      <h1 class="page-title">Your Classes</h1>
+      <p class="page-sub">Join your teacher's class to get assignments.</p>
+      <div id="page-alert" class="alert"></div>
+
+      <form id="join-form" class="card" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap; max-width: 560px; margin-bottom: 28px;">
+        <input type="text" name="join_code" class="field" placeholder="Join code, e.g. PHY7K2" maxlength="6" required
+               style="flex: 1; min-width: 180px; margin: 0; text-transform: uppercase; letter-spacing: 2px;" />
+        <button type="submit" class="btn btn-blue btn-small">Join Class</button>
+      </form>
+
+      <section id="class-list" class="grid-3"></section>
+    </main>
+  </div>
+  <script>buildSidebar("student", "classes");</script>
+  <script src="/js/student/student.js"></script>
+  <script src="/js/student/classes.js"></script>
+</body>
+</html>

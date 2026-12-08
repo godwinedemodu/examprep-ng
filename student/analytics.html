@@ -14,101 +14,69 @@
     <aside class="sidebar" id="sidebar"></aside>
 
     <main class="main-area">
+      <p class="page-crumb">Home / Analytics</p>
+      <h1 class="page-title">Your Analytics</h1>
+      <p class="page-sub">How your scores are moving and which topics need work.</p>
+      <div id="page-alert" class="alert"></div>
+
       <section class="grid-4" style="margin-bottom: 28px;">
         <article class="card" style="text-align: center;">
           <div style="font-size: 32px; margin-bottom: 6px;">🏆</div>
-          <p style="font-size: 24px; font-weight: 800;">85%</p>
-          <p style="font-size: 13px; color: #475569;">Overall Score</p>
+          <p id="stat-average" style="font-size: 24px; font-weight: 800;">0%</p>
+          <p style="font-size: 13px; color: #475569;">Average Score</p>
         </article>
-
         <article class="card" style="text-align: center;">
           <div style="font-size: 32px; margin-bottom: 6px;">📝</div>
-          <p style="font-size: 24px; font-weight: 800;">28</p>
-          <p style="font-size: 13px; color: #475569;">Quizzes Taken</p>
+          <p id="stat-sessions" style="font-size: 24px; font-weight: 800;">0</p>
+          <p style="font-size: 13px; color: #475569;">Sessions Finished</p>
         </article>
-
         <article class="card" style="text-align: center;">
-          <div style="font-size: 32px; margin-bottom: 6px;">🕒</div>
-          <p style="font-size: 24px; font-weight: 800;">14h 20m</p>
-          <p style="font-size: 13px; color: #475569;">Study Time</p>
+          <div style="font-size: 32px; margin-bottom: 6px;">⭐</div>
+          <p id="stat-best" style="font-size: 24px; font-weight: 800;">0%</p>
+          <p style="font-size: 13px; color: #475569;">Best Score</p>
         </article>
-
         <article class="card" style="text-align: center;">
-          <div style="font-size: 32px; margin-bottom: 6px;">🎯</div>
-          <p style="font-size: 24px; font-weight: 800;">78%</p>
-          <p style="font-size: 13px; color: #475569;">Accuracy Rate</p>
+          <div style="font-size: 32px; margin-bottom: 6px;">⏱</div>
+          <p id="stat-mocks" style="font-size: 24px; font-weight: 800;">-</p>
+          <p style="font-size: 13px; color: #475569;">Mock Average</p>
         </article>
       </section>
 
-      <section class="grid-2" style="align-items: start;">
+      <section class="grid-2" style="align-items: start; margin-bottom: 24px;">
         <article class="card">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px;">
-            <h2 style="font-size: 16px; color: #0066eb;">📈 Performance Trend</h2>
-            <div style="display: flex; gap: 6px; background: #dbeafe; padding: 4px; border-radius: 99px;">
-              <button type="button" class="trend-pill active" data-range="week" style="border: none; background: #0066eb; color: #fff; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700; cursor: pointer;">Week</button>
-              <button type="button" class="trend-pill" data-range="months" style="border: none; background: transparent; color: #03154b; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700; cursor: pointer;">Months</button>
-              <button type="button" class="trend-pill" data-range="overall" style="border: none; background: transparent; color: #03154b; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700; cursor: pointer;">Overall</button>
+            <h2 style="font-size: 16px; color: #0066eb;">📈 Score Trend</h2>
+            <div id="trend-pills" class="pill-row" style="margin: 0;">
+              <button type="button" class="pill active" data-mode="all">All</button>
+              <button type="button" class="pill" data-mode="practice">Practice</button>
+              <button type="button" class="pill" data-mode="cbt">Mocks</button>
             </div>
           </div>
-
-          <svg viewBox="0 0 320 120" style="width: 100%; height: 140px;">
-            <polyline id="analytics-line" fill="none" stroke="#0066eb" stroke-width="3" points="20,82 68,66 116,72 164,56 212,64 260,44 305,48" />
-            <circle cx="20" cy="82" r="4" fill="#0066eb" />
-            <circle cx="164" cy="56" r="4" fill="#0066eb" />
-            <circle cx="305" cy="48" r="4" fill="#0066eb" />
-          </svg>
-          <div style="display: flex; justify-content: space-between; font-size: 12px; color: #64748b;">
-            <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
-          </div>
+          <div id="trend"></div>
         </article>
 
         <article class="card">
-          <h2 style="font-size: 17px; margin-bottom: 4px;">Subject Performance</h2>
-          <p style="font-size: 13px; color: #64748b; margin-bottom: 18px;">Find your strengths and focus areas</p>
-
-          <div style="display: flex; flex-direction: column; gap: 16px;">
-            <div>
-              <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 6px;">
-                <span>Mathematics</span><span>78%</span>
-              </div>
-              <div style="height: 8px; background: #e2e8f0; border-radius: 99px;"><div style="width: 78%; height: 100%; background: #0066eb; border-radius: 99px;"></div></div>
-            </div>
-
-            <div>
-              <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 6px;">
-                <span>English Language</span><span>85%</span>
-              </div>
-              <div style="height: 8px; background: #e2e8f0; border-radius: 99px;"><div style="width: 85%; height: 100%; background: #0066eb; border-radius: 99px;"></div></div>
-            </div>
-
-            <div>
-              <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 6px;">
-                <span>Physics</span><span>68%</span>
-              </div>
-              <div style="height: 8px; background: #e2e8f0; border-radius: 99px;"><div style="width: 68%; height: 100%; background: #facc15; border-radius: 99px;"></div></div>
-            </div>
-
-            <div>
-              <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 6px;">
-                <span>Chemistry</span><span>80%</span>
-              </div>
-              <div style="height: 8px; background: #e2e8f0; border-radius: 99px;"><div style="width: 80%; height: 100%; background: #0066eb; border-radius: 99px;"></div></div>
-            </div>
-
-            <div>
-              <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 6px;">
-                <span>Biology</span><span>40%</span>
-              </div>
-              <div style="height: 8px; background: #e2e8f0; border-radius: 99px;"><div style="width: 40%; height: 100%; background: #ef4444; border-radius: 99px;"></div></div>
-            </div>
-          </div>
-
-          <p style="font-size: 12px; color: #64748b; margin-top: 18px;">Biology needs the most attention</p>
+          <h2 style="font-size: 17px; margin-bottom: 4px;">Topics to work on</h2>
+          <p class="muted" style="margin-bottom: 16px;">Your weakest topics, lowest first</p>
+          <div id="weak-list" style="display: flex; flex-direction: column; gap: 14px;"></div>
         </article>
       </section>
+
+      <article class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px;">
+          <div>
+            <h2 style="font-size: 17px; margin-bottom: 4px;">Topic Mastery</h2>
+            <p id="topic-summary" class="muted"></p>
+          </div>
+          <a id="weak-practice-link" href="#" class="btn btn-blue btn-small" style="display: none;">Practise weak topics</a>
+        </div>
+        <div id="subject-pills" class="pill-row"></div>
+        <div id="topic-list" style="display: flex; flex-direction: column; gap: 16px;"></div>
+      </article>
     </main>
   </div>
   <script>buildSidebar("student", "analytics");</script>
-  <script src="/js/student-pages.js"></script>
+  <script src="/js/student/student.js"></script>
+  <script src="/js/student/analytics.js"></script>
 </body>
 </html>

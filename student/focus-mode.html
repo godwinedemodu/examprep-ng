@@ -16,26 +16,40 @@
     <main class="main-area" style="background: linear-gradient(160deg, #03154b 0%, #0066eb 100%); color: #fff; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 48px 32px;">
       <div style="display: flex; align-items: center; justify-content: center; gap: 64px; flex-wrap: wrap; margin: auto 0;">
         <div style="text-align: center;">
+          <div class="pill-row" style="justify-content: center;">
+            <button type="button" class="pill length-pill active" data-minutes="25">25 min</button>
+            <button type="button" class="pill length-pill" data-minutes="45">45 min</button>
+            <button type="button" class="pill length-pill" data-minutes="60">60 min</button>
+          </div>
           <div style="width: 240px; height: 240px; border-radius: 50%; border: 10px solid #93c5fd; display: grid; place-items: center; margin: 0 auto 28px;">
             <div>
               <strong id="focus-clock" style="font-size: 44px; display: block;">25:00</strong>
-              <span style="font-size: 16px; font-weight: 600;">Focus Time</span>
+              <span id="focus-label" style="font-size: 16px; font-weight: 600;">Focus Time</span>
             </div>
           </div>
-          <button type="button" id="start-focus-btn" class="btn" style="background: #fff; color: #0066eb; border-radius: 20px; padding: 16px 36px; font-size: 18px;">▶ Start Focus</button>
+          <button type="button" id="start-focus-btn" class="btn" style="background: #fff; color: #0066eb; border-radius: 20px; padding: 16px 36px; font-size: 18px; width: auto;">▶ Start Focus</button>
+          <button type="button" id="reset-focus-btn" class="link-btn" style="color: #fff; display: block; margin: 14px auto 0;">Reset</button>
         </div>
 
-        <ul style="list-style: none; display: flex; flex-direction: column; gap: 26px; font-size: 20px; font-weight: 700;">
-          <li>🚫 &nbsp;No Distractions</li>
-          <li>⛶ &nbsp;Full Screen</li>
-          <li>🎯 &nbsp;Stay Focus</li>
-        </ul>
+        <div>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 26px; font-size: 20px; font-weight: 700; margin-bottom: 32px;">
+            <li>🚫 &nbsp;No Distractions</li>
+            <li>⛶ &nbsp;Full Screen</li>
+            <li>🎯 &nbsp;Stay Focused</li>
+          </ul>
+          <label style="display: flex; gap: 12px; align-items: center; background: rgba(255, 255, 255, 0.12); padding: 14px 18px; border-radius: 14px; cursor: pointer; max-width: 320px;">
+            <input type="checkbox" id="focus-toggle" style="width: 20px; height: 20px;" />
+            <span style="font-size: 14px;">Hide the sidebar during practice and mock exams</span>
+          </label>
+          <a href="/student/subjects.html" class="btn" style="background: #facc15; color: #03154b; width: auto; margin-top: 20px; display: inline-block;">Start a practice →</a>
+        </div>
       </div>
 
       <p style="font-size: 20px; font-weight: 700; text-align: center;">Focus today, excel tomorrow</p>
     </main>
   </div>
   <script>buildSidebar("student", "focus");</script>
-  <script src="/js/student-pages.js"></script>
+  <script src="/js/student/student.js"></script>
+  <script src="/js/student/focus.js"></script>
 </body>
 </html>
