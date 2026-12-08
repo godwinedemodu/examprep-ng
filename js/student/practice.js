@@ -31,6 +31,10 @@ async function showSetup() {
   weakBox.addEventListener("change", function () {
     document.getElementById("topic-select").disabled = weakBox.checked;
   });
+  if (getQueryParam("weak") === "1") {
+    weakBox.checked = true;
+    document.getElementById("topic-select").disabled = true;
+  }
 
   document.getElementById("setup-form").addEventListener("submit", startPractice);
 }
