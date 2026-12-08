@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Review Answers - ExamPrep NG</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="/Asset/examprep-logo.png" />
+  <script src="/js/common.js"></script>
+  <script>requireRole("student");</script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-area">
+      <a id="back-link" href="/student/history.html" style="text-decoration: none; font-size: 22px; color: #03154b; display: inline-block; margin-bottom: 12px;">←</a>
+      <h1 id="review-title" class="page-title">Review</h1>
+      <p id="review-sub" class="page-sub"></p>
+      <div id="page-alert" class="alert"></div>
+
+      <div class="pill-row">
+        <button type="button" class="pill active" data-filter="all">All</button>
+        <button type="button" class="pill" data-filter="wrong">Wrong</button>
+        <button type="button" class="pill" data-filter="skipped">Skipped</button>
+        <button type="button" class="pill" data-filter="correct">Correct</button>
+        <button type="button" class="pill" data-filter="flagged">Flagged</button>
+      </div>
+
+      <section id="review-list" style="display: flex; flex-direction: column; gap: 16px; max-width: 820px;"></section>
+    </main>
+  </div>
+  <script>buildSidebar("student", "history");</script>
+  <script src="/js/student/student.js"></script>
+  <script src="/js/student/review.js"></script>
+</body>
+</html>

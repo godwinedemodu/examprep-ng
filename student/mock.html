@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mock Exam - ExamPrep NG</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="/Asset/examprep-logo.png" />
+  <script src="/js/common.js"></script>
+  <script>requireRole("student");</script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-area">
+      <div id="page-alert" class="alert"></div>
+
+      <section id="mock-area" style="display: none;">
+        <header class="card" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 20px; margin-bottom: 24px;">
+          <div>
+            <strong id="mock-subject">Mock</strong>
+            <p id="q-count" class="muted">Question 1</p>
+          </div>
+          <span id="timer" class="timer-box">⏱ --:--</span>
+          <button type="button" id="submit-btn" class="btn btn-navy btn-small">Submit Exam</button>
+        </header>
+
+        <section class="grid-2" style="align-items: start;">
+          <div>
+            <div id="q-card"></div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px;">
+              <button type="button" id="prev-btn" class="btn btn-outline btn-small">← Previous</button>
+              <button type="button" id="next-btn" class="btn btn-blue btn-small">Next →</button>
+              <button type="button" id="flag-btn" class="btn btn-outline btn-small">⚑ Flag for review</button>
+              <button type="button" id="clear-btn" class="btn btn-outline btn-small">Clear answer</button>
+            </div>
+          </div>
+
+          <article class="card">
+            <h2 style="font-size: 16px; margin-bottom: 4px;">Questions</h2>
+            <p id="answered-count" class="muted" style="margin-bottom: 14px;"></p>
+            <div id="q-grid" class="q-grid"></div>
+            <div style="display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; margin-top: 16px;">
+              <span><span class="badge">■</span> Answered</span>
+              <span><span class="badge badge-yellow">■</span> Flagged</span>
+              <span><span class="badge badge-grey">■</span> Not answered</span>
+            </div>
+          </article>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script>buildSidebar("student", "mock");</script>
+  <script src="/js/student/student.js"></script>
+  <script src="/js/student/mock.js"></script>
+</body>
+</html>

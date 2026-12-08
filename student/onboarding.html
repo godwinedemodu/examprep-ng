@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Set Up Your Exam - ExamPrep NG</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="/Asset/examprep-logo.png" />
+  <script src="/js/common.js"></script>
+  <script>requireRole("student");</script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-area">
+      <p id="onboard-crumb" class="page-crumb">Getting started</p>
+      <h1 id="onboard-title" class="page-title">Set up your exam</h1>
+      <p class="page-sub">Pick the exam you're writing and your subjects. You can change them later.</p>
+      <div id="page-alert" class="alert"></div>
+
+      <h2 style="font-size: 17px; margin-bottom: 12px;">1. Which exam are you writing?</h2>
+      <section id="exam-list" class="grid-2" style="max-width: 620px; margin-bottom: 28px;"></section>
+
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 4px;">
+        <h2 style="font-size: 17px;">2. Your subjects</h2>
+        <span id="pick-count" class="badge">0 chosen</span>
+      </div>
+      <p id="subject-rule" class="muted" style="margin-bottom: 12px;">Choose an exam first.</p>
+      <section id="subject-list" class="grid-3" style="margin-bottom: 28px;"></section>
+
+      <button type="button" id="save-btn" class="btn btn-blue btn-small" style="padding: 12px 32px;">Save and continue</button>
+    </main>
+  </div>
+  <script>buildSidebar("student", "dashboard");</script>
+  <script src="/js/student/student.js"></script>
+  <script src="/js/student/onboarding.js"></script>
+</body>
+</html>
