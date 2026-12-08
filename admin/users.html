@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Users - ExamPrep NG</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="/Asset/examprep-logo.png" />
+  <script src="/js/common.js"></script>
+  <script>requireRole("admin");</script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-area">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 12px; flex-wrap: wrap;">
+        <h1 style="font-size: 24px;">Manage users</h1>
+        <button type="button" class="btn btn-blue" style="width: auto; padding: 12px 24px;">+ Invite User</button>
+      </div>
+
+      <div style="display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap;">
+        <button type="button" class="btn btn-outline" style="width: auto; padding: 10px 26px; color: #0066eb; border-color: #93c5fd;">Students</button>
+        <button type="button" class="btn btn-outline" style="width: auto; padding: 10px 26px;">Teachers</button>
+        <button type="button" class="btn btn-outline" style="width: auto; padding: 10px 26px;">Admins</button>
+      </div>
+
+      <section style="display: flex; flex-direction: column; gap: 12px;">
+        <header class="card" style="background: #eff6ff; display: grid; grid-template-columns: 1.2fr 2fr 1fr 1fr 0.8fr; font-weight: 700; padding: 14px 20px;">
+          <span>Name</span><span>Email</span><span>Role</span><span>Status</span><span>Action</span>
+        </header>
+
+        <article class="card" style="display: grid; grid-template-columns: 1.2fr 2fr 1fr 1fr 0.8fr; align-items: center; padding: 14px 20px;">
+          <strong>Jide A.</strong>
+          <span>jide@examprep.ng</span>
+          <span><span style="background: #fef9c3; color: #854d0e; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;">Student</span></span>
+          <span><span style="background: #eff6ff; color: #0066eb; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;">Active</span></span>
+          <span style="color: #0066eb; font-weight: 800; cursor: pointer;">•••</span>
+        </article>
+
+        <article class="card" style="display: grid; grid-template-columns: 1.2fr 2fr 1fr 1fr 0.8fr; align-items: center; padding: 14px 20px;">
+          <strong>Mrs Brown</strong>
+          <span>brown@examprep.ng</span>
+          <span><span style="background: #fef9c3; color: #854d0e; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;">Teacher</span></span>
+          <span><span style="background: #eff6ff; color: #0066eb; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;">Active</span></span>
+          <span style="color: #0066eb; font-weight: 800; cursor: pointer;">•••</span>
+        </article>
+
+        <article class="card" style="display: grid; grid-template-columns: 1.2fr 2fr 1fr 1fr 0.8fr; align-items: center; padding: 14px 20px;">
+          <strong>Mr Jeffrey</strong>
+          <span>jeffrey@examprep.ng</span>
+          <span><span style="background: #fef9c3; color: #854d0e; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;">Admin</span></span>
+          <span><span style="background: #eff6ff; color: #0066eb; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;">Active</span></span>
+          <span style="color: #0066eb; font-weight: 800; cursor: pointer;">•••</span>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script>buildSidebar("admin", "users");</script>
+  <script src="/js/admin-pages.js"></script>
+</body>
+</html>

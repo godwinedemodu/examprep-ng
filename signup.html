@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account - ExamPrep NG</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="/Asset/examprep-logo.png" />
+</head>
+<body>
+  <main class="auth-split">
+    <section class="brand-pane">
+      <div class="hero-art">
+        <img src="/Asset/students-illustration.png" alt="Students studying together" />
+      </div>
+    </section>
+
+    <section class="form-pane">
+      <a href="/login.html" class="top-login-pill">Log in</a>
+
+      <div class="auth-box">
+        <h1>Create Account</h1>
+        <p class="sub">Join us today and start your preparation.</p>
+
+        <div id="form-alert" class="alert"></div>
+
+        <form id="signup-form" class="card">
+          <p class="field-label">I am a</p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px;">
+            <label class="input-row" style="margin: 0; cursor: pointer;">
+              <input type="radio" name="role" value="student" checked style="width: auto;" /> 🎓 Student
+            </label>
+            <label class="input-row" style="margin: 0; cursor: pointer;">
+              <input type="radio" name="role" value="teacher" style="width: auto;" /> 🏫 Teacher
+            </label>
+          </div>
+
+          <label class="input-row">
+            <span>👤</span>
+            <input type="text" name="full_name" placeholder="Full Name" autocomplete="name" required />
+          </label>
+
+          <label class="input-row">
+            <span>✉</span>
+            <input type="email" name="email" placeholder="Email Address" autocomplete="email" required />
+          </label>
+
+          <label class="input-row">
+            <span>📞</span>
+            <input type="tel" name="phone" placeholder="Phone Number (optional), e.g. 08031234567" autocomplete="tel" />
+          </label>
+
+          <label class="input-row">
+            <span>🔒</span>
+            <input type="password" name="password" placeholder="Password" minlength="8" autocomplete="new-password" required />
+          </label>
+
+          <p style="font-size: 13px; color: #0066eb; margin-bottom: 18px;">
+            At least 8 characters, with a letter and a number
+          </p>
+
+          <p class="muted" style="margin-bottom: 16px;">Teacher accounts need an admin to approve them before you can create classes.</p>
+
+          <button type="submit" class="btn btn-blue">Create Account</button>
+
+          <p style="text-align: center; font-size: 14px; margin-top: 16px;">
+            I already have an account?
+            <a href="/login.html" style="color: #0066eb; font-weight: 700;">Log in</a>
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script src="/js/common.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>
