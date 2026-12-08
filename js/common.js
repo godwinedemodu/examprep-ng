@@ -167,7 +167,9 @@ const SIDEBAR_LINKS = {
   ],
   admin: [
     { key: "dashboard", label: "Dashboard", href: "/admin/" },
-    { key: "users", label: "Users", href: "/admin/users.html" }
+    { key: "users", label: "Users", href: "/admin/users.html" },
+    { key: "teachers", label: "Teachers", href: "/admin/teachers.html" },
+    { key: "invite", label: "Invite Admin", href: "/admin/invite.html" }
   ]
 };
 

@@ -14,75 +14,90 @@
     <aside class="sidebar" id="sidebar"></aside>
 
     <main class="main-area">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
-        <h1 style="font-size: 26px;">Admin Dashboard</h1>
-        <a href="/admin/users.html" class="btn btn-blue" style="width: auto; padding: 10px 20px; border-radius: 12px;">Manage Users →</a>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 12px; flex-wrap: wrap;">
+        <h1 id="welcome" style="font-size: 26px;">Admin Dashboard</h1>
+        <div id="period-pills" class="pill-row" style="margin: 0;">
+          <button type="button" class="pill active" data-days="7">7 days</button>
+          <button type="button" class="pill" data-days="30">30 days</button>
+          <button type="button" class="pill" data-days="90">90 days</button>
+        </div>
       </div>
+      <p id="period-text" class="page-sub"></p>
+      <div id="page-alert" class="alert"></div>
 
-      <section class="grid-4" style="margin-bottom: 28px;">
+      <h2 style="font-size: 15px; color: #0066eb; margin-bottom: 12px;">Users</h2>
+      <section class="grid-4" style="margin-bottom: 24px;">
         <article class="card" style="text-align: center;">
-          <div style="font-size: 24px; color: #0066eb; margin-bottom: 6px;">👤</div>
-          <p style="font-size: 26px; font-weight: 800;">12,500</p>
-          <p style="font-size: 13px; color: #475569; font-weight: 600;">Total Users</p>
-        </article>
-
-        <article class="card" style="text-align: center;">
-          <div style="font-size: 24px; color: #0066eb; margin-bottom: 6px;">🏫</div>
-          <p style="font-size: 26px; font-weight: 800;">320</p>
-          <p style="font-size: 13px; color: #475569; font-weight: 600;">Teachers</p>
-        </article>
-
-        <article class="card" style="text-align: center;">
-          <div style="font-size: 24px; color: #0066eb; margin-bottom: 6px;">👥</div>
-          <p style="font-size: 26px; font-weight: 800;">11,450</p>
+          <div style="font-size: 24px; margin-bottom: 6px;">👥</div>
+          <p id="stat-students" style="font-size: 26px; font-weight: 800;">-</p>
           <p style="font-size: 13px; color: #475569; font-weight: 600;">Students</p>
         </article>
-
         <article class="card" style="text-align: center;">
-          <div style="font-size: 24px; color: #22c55e; margin-bottom: 6px;">✔</div>
-          <p style="font-size: 26px; font-weight: 800;">99.9%</p>
-          <p style="font-size: 13px; color: #475569; font-weight: 600;">Uptime</p>
+          <div style="font-size: 24px; margin-bottom: 6px;">🏫</div>
+          <p id="stat-teachers" style="font-size: 26px; font-weight: 800;">-</p>
+          <p style="font-size: 13px; color: #475569; font-weight: 600;">Teachers</p>
+        </article>
+        <article class="card" style="text-align: center;">
+          <div style="font-size: 24px; margin-bottom: 6px;">🛡️</div>
+          <p id="stat-admins" style="font-size: 26px; font-weight: 800;">-</p>
+          <p style="font-size: 13px; color: #475569; font-weight: 600;">Admins</p>
+        </article>
+        <article class="card" style="text-align: center;">
+          <div style="font-size: 24px; margin-bottom: 6px;">✨</div>
+          <p id="stat-new" style="font-size: 26px; font-weight: 800;">-</p>
+          <p style="font-size: 13px; color: #475569; font-weight: 600;">New in this period</p>
         </article>
       </section>
 
-      <section class="grid-2" style="align-items: start;">
-        <article class="card">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-            <h2 style="font-size: 15px; color: #0066eb;">📈 Performance Trend</h2>
-            <span style="background: #0066eb; color: #fff; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 99px;">82%</span>
-          </div>
-          <svg viewBox="0 0 320 110" style="width: 100%; height: 130px;">
-            <polyline fill="none" stroke="#0066eb" stroke-width="3" points="20,70 68,58 116,64 164,50 212,56 260,38 305,42" />
-            <circle cx="20" cy="70" r="4" fill="#0066eb" />
-            <circle cx="164" cy="50" r="4" fill="#0066eb" />
-            <circle cx="305" cy="42" r="4" fill="#0066eb" />
-          </svg>
-          <div style="display: flex; justify-content: space-between; font-size: 12px; color: #64748b;">
-            <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+      <h2 style="font-size: 15px; color: #0066eb; margin-bottom: 12px;">Activity in this period</h2>
+      <section class="grid-4" style="margin-bottom: 24px;">
+        <article class="card" style="text-align: center;">
+          <div style="font-size: 24px; margin-bottom: 6px;">🎓</div>
+          <p id="act-students" style="font-size: 26px; font-weight: 800;">-</p>
+          <p style="font-size: 13px; color: #475569; font-weight: 600;">Active students</p>
+        </article>
+        <article class="card" style="text-align: center;">
+          <div style="font-size: 24px; margin-bottom: 6px;">📝</div>
+          <p id="act-practice" style="font-size: 26px; font-weight: 800;">-</p>
+          <p style="font-size: 13px; color: #475569; font-weight: 600;">Practices finished</p>
+        </article>
+        <article class="card" style="text-align: center;">
+          <div style="font-size: 24px; margin-bottom: 6px;">⏱</div>
+          <p id="act-mocks" style="font-size: 26px; font-weight: 800;">-</p>
+          <p style="font-size: 13px; color: #475569; font-weight: 600;">Mocks finished</p>
+        </article>
+        <article class="card" style="text-align: center;">
+          <div style="font-size: 24px; margin-bottom: 6px;">✅</div>
+          <p id="act-answers" style="font-size: 26px; font-weight: 800;">-</p>
+          <p style="font-size: 13px; color: #475569; font-weight: 600;">Questions answered</p>
+        </article>
+      </section>
+
+      <section class="grid-3" style="align-items: start;">
+        <article class="card" style="background: #03154b; color: #fff; border: none;">
+          <p style="font-size: 14px; opacity: 0.9;">Practices per active student</p>
+          <p id="north-star" style="font-size: 36px; font-weight: 800; margin: 10px 0;">-</p>
+          <p style="font-size: 13px; opacity: 0.8;">Our main number. Higher means students keep coming back to practise.</p>
+          <div style="display: flex; gap: 24px; margin-top: 18px;">
+            <div><p id="act-classes" style="font-size: 22px; font-weight: 800;">-</p><p style="font-size: 12px; opacity: 0.8;">Active classes</p></div>
+            <div><p id="act-assignments" style="font-size: 22px; font-weight: 800;">-</p><p style="font-size: 12px; opacity: 0.8;">New assignments</p></div>
           </div>
         </article>
 
         <article class="card">
-          <h2 style="font-size: 17px; margin-bottom: 16px;">Recent Activities</h2>
-          <div style="display: flex; flex-direction: column; gap: 14px;">
-            <div style="display: flex; align-items: center; gap: 12px;">
-              <span style="width: 30px; height: 30px; border-radius: 50%; background: #dbeafe; color: #0066eb; display: grid; place-items: center;">👤</span>
-              <span style="font-size: 14px; font-weight: 600;">New teacher registered</span>
-            </div>
-            <div style="display: flex; align-items: center; gap: 12px;">
-              <span style="width: 30px; height: 30px; border-radius: 50%; background: #dcfce7; color: #16a34a; display: grid; place-items: center;">👤</span>
-              <span style="font-size: 14px; font-weight: 600;">New school added</span>
-            </div>
-            <div style="display: flex; align-items: center; gap: 12px;">
-              <span style="width: 30px; height: 30px; border-radius: 50%; background: #dcfce7; color: #16a34a; display: grid; place-items: center;">👤</span>
-              <span style="font-size: 14px; font-weight: 600;">Payment received</span>
-            </div>
-          </div>
+          <h2 style="font-size: 17px; margin-bottom: 14px;">Question Bank</h2>
+          <div id="question-bars" style="display: flex; flex-direction: column; gap: 14px;"></div>
+        </article>
+
+        <article class="card">
+          <h2 style="font-size: 17px; margin-bottom: 14px;">Needs attention</h2>
+          <div id="attention-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
         </article>
       </section>
     </main>
   </div>
   <script>buildSidebar("admin", "dashboard");</script>
-  <script src="/js/admin-pages.js"></script>
+  <script src="/js/admin/admin.js"></script>
+  <script src="/js/admin/dashboard.js"></script>
 </body>
 </html>

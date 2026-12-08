@@ -454,7 +454,8 @@ body.focus-on .app-shell { grid-template-columns: 1fr; }
 body.focus-on .sidebar { display: none; }
 
 @media (max-width: 900px) {
-  .auth-split, .app-shell { grid-template-columns: 1fr; }
+  .auth-split { grid-template-columns: 1fr; }
+  .app-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
   .brand-pane { display: none; }
   .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
   .table-row { grid-template-columns: 1fr !important; }
