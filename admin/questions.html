@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Question Bank - ExamPrep NG</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="/Asset/examprep-logo.png" />
+  <script src="/js/common.js"></script>
+  <script>requireRole("admin");</script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-area">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 12px; flex-wrap: wrap;">
+        <h1 style="font-size: 24px;">Question bank <span id="question-total" class="badge"></span></h1>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <a href="/admin/upload.html" class="btn btn-outline" style="width: auto; padding: 12px 22px;">Upload CSV</a>
+          <a href="/admin/question.html" class="btn btn-blue" style="width: auto; padding: 12px 22px;">+ New Question</a>
+        </div>
+      </div>
+      <div id="page-alert" class="alert"></div>
+
+      <div id="status-pills" class="pill-row">
+        <button type="button" class="pill active" data-status="">All</button>
+        <button type="button" class="pill" data-status="draft">Draft</button>
+        <button type="button" class="pill" data-status="reviewed">Reviewed</button>
+        <button type="button" class="pill" data-status="published">Published</button>
+        <button type="button" class="pill" data-status="flagged">Flagged</button>
+      </div>
+
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 18px;">
+        <select id="subject-filter" class="field" style="width: auto; margin: 0; background: #fff;"></select>
+        <label class="input-row" style="background: #fff; margin: 0; min-width: 260px; flex: 1;">
+          <span>🔍</span>
+          <input type="search" id="question-search" placeholder="Search question text" />
+        </label>
+      </div>
+
+      <div class="card table-head table-row" style="grid-template-columns: 2.6fr 1.1fr 0.9fr 0.7fr 0.7fr;">
+        <span>Question</span><span>Subject</span><span>Status</span><span>Source</span><span></span>
+      </div>
+      <section id="question-list" class="row-list" style="margin-top: 10px;"></section>
+
+      <div style="display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 20px;">
+        <button type="button" id="prev-page" class="btn btn-outline btn-small">← Previous</button>
+        <span id="page-text" class="muted"></span>
+        <button type="button" id="next-page" class="btn btn-outline btn-small">Next →</button>
+      </div>
+    </main>
+  </div>
+  <script>buildSidebar("admin", "questions");</script>
+  <script src="/js/admin/admin.js"></script>
+  <script src="/js/admin/questions.js"></script>
+</body>
+</html>

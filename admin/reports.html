@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports - ExamPrep NG</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="/Asset/examprep-logo.png" />
+  <script src="/js/common.js"></script>
+  <script>requireRole("admin");</script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-area">
+      <p class="page-crumb">Admin / Reports</p>
+      <h1 class="page-title">Question reports <span id="report-total" class="badge"></span></h1>
+      <p class="page-sub">A reported question is hidden from students until every report on it is closed. The student gets an email with your note.</p>
+      <div id="page-alert" class="alert"></div>
+
+      <div id="status-pills" class="pill-row">
+        <button type="button" class="pill active" data-status="open">Open</button>
+        <button type="button" class="pill" data-status="resolved">Resolved</button>
+        <button type="button" class="pill" data-status="rejected">Rejected</button>
+      </div>
+
+      <section id="report-list" style="display: flex; flex-direction: column; gap: 16px;"></section>
+
+      <div style="display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 20px;">
+        <button type="button" id="prev-page" class="btn btn-outline btn-small">← Previous</button>
+        <span id="page-text" class="muted"></span>
+        <button type="button" id="next-page" class="btn btn-outline btn-small">Next →</button>
+      </div>
+    </main>
+  </div>
+  <script>buildSidebar("admin", "reports");</script>
+  <script src="/js/admin/admin.js"></script>
+  <script src="/js/admin/reports.js"></script>
+</body>
+</html>

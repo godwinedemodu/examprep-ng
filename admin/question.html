@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Question - ExamPrep NG</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="/Asset/examprep-logo.png" />
+  <script src="/js/common.js"></script>
+  <script>requireRole("admin");</script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-area">
+      <p class="page-crumb"><a href="/admin/questions.html" style="color: inherit;">Question bank</a> / Question</p>
+      <h1 id="page-heading" class="page-title">New question</h1>
+      <p class="page-sub">New questions start as drafts. Students only see published questions.</p>
+      <div id="page-alert" class="alert"></div>
+
+      <section style="display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 20px; align-items: start;" class="question-layout">
+        <form id="question-form" class="card">
+          <div class="grid-3" style="gap: 12px;">
+            <div>
+              <label class="field-label" for="exam-select">Exam</label>
+              <select id="exam-select" name="exam_id" class="field" required></select>
+            </div>
+            <div>
+              <label class="field-label" for="subject-select">Subject</label>
+              <select id="subject-select" name="subject_id" class="field" required></select>
+            </div>
+            <div>
+              <label class="field-label" for="year-input">Year (optional)</label>
+              <input type="number" id="year-input" name="year" class="field" min="1970" placeholder="e.g. 2021" />
+            </div>
+          </div>
+
+          <label class="field-label" for="topic-select">Topic</label>
+          <select id="topic-select" name="topic_id" class="field"></select>
+
+          <label class="field-label" for="stem-input">Question</label>
+          <textarea id="stem-input" name="stem_text" class="field" rows="4" maxlength="2000" required></textarea>
+
+          <p class="field-label">Options</p>
+          <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px;">
+            <div style="display: flex; gap: 10px; align-items: center;">
+              <span class="opt-letter">A</span>
+              <input type="text" name="option_A" class="field" style="margin: 0;" maxlength="500" placeholder="Option A" />
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+              <span class="opt-letter">B</span>
+              <input type="text" name="option_B" class="field" style="margin: 0;" maxlength="500" placeholder="Option B" />
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+              <span class="opt-letter">C</span>
+              <input type="text" name="option_C" class="field" style="margin: 0;" maxlength="500" placeholder="Option C (optional)" />
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+              <span class="opt-letter">D</span>
+              <input type="text" name="option_D" class="field" style="margin: 0;" maxlength="500" placeholder="Option D (optional)" />
+            </div>
+          </div>
+
+          <label class="field-label" for="correct-select">Correct answer</label>
+          <select id="correct-select" name="correct_option" class="field" required>
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+          </select>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+            <label class="field-label" for="explain-input">Explanation</label>
+            <button type="button" id="ai-btn" class="btn btn-outline btn-small" style="margin-bottom: 8px;">✨ Draft with AI</button>
+          </div>
+          <textarea id="explain-input" name="explanation_text" class="field" rows="5" maxlength="5000" placeholder="Needed before publishing. Explain why the answer is right."></textarea>
+
+          <div id="reason-box" style="display: none;">
+            <label class="field-label" for="reason-input">Why are you changing it? (optional)</label>
+            <input type="text" id="reason-input" name="reason" class="field" maxlength="300" placeholder="e.g. Option C had a typo" />
+            <p class="muted" style="margin: -8px 0 16px;">Students have seen this question, so the old version is kept in the history.</p>
+          </div>
+
+          <button type="submit" id="save-btn" class="btn btn-blue">Save</button>
+        </form>
+
+        <div id="side-panel" style="display: flex; flex-direction: column; gap: 20px;">
+          <article class="card">
+            <h2 style="font-size: 17px; margin-bottom: 12px;">Status</h2>
+            <p id="status-badge" style="margin-bottom: 8px;"></p>
+            <p id="version-text" class="muted"></p>
+            <p id="created-text" class="muted" style="margin-bottom: 14px;"></p>
+            <p id="flag-note" class="muted" style="display: none; margin-bottom: 14px;">A student reported this question, so it's hidden. Close the report on the <a href="/admin/reports.html">Reports</a> page to put it back.</p>
+            <div id="status-buttons" style="display: flex; flex-direction: column; gap: 10px;"></div>
+          </article>
+
+          <article class="card">
+            <h2 style="font-size: 17px; margin-bottom: 12px;">Version history</h2>
+            <div id="version-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>buildSidebar("admin", "questions");</script>
+  <script src="/js/admin/admin.js"></script>
+  <script src="/js/admin/question.js"></script>
+</body>
+</html>

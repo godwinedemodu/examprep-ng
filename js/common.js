@@ -14,7 +14,9 @@ async function apiRequest(endpoint, method = "GET", body = null) {
   const token = localStorage.getItem("examprep_token");
   const headers = {};
 
-  if (body !== null) {
+  // a file upload sends FormData and the browser sets its own Content-Type
+  const isForm = body instanceof FormData;
+  if (body !== null && !isForm) {
     headers["Content-Type"] = "application/json";
   }
   if (token) {
@@ -23,7 +25,7 @@ async function apiRequest(endpoint, method = "GET", body = null) {
 
   const options = { method: method, headers: headers };
   if (body !== null) {
-    options.body = JSON.stringify(body);
+    options.body = isForm ? body : JSON.stringify(body);
   }
 
   let response;
@@ -167,6 +169,8 @@ const SIDEBAR_LINKS = {
   ],
   admin: [
     { key: "dashboard", label: "Dashboard", href: "/admin/" },
+    { key: "questions", label: "Questions", href: "/admin/questions.html" },
+    { key: "reports", label: "Reports", href: "/admin/reports.html" },
     { key: "users", label: "Users", href: "/admin/users.html" },
     { key: "teachers", label: "Teachers", href: "/admin/teachers.html" },
     { key: "invite", label: "Invite Admin", href: "/admin/invite.html" }

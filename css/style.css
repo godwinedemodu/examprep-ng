@@ -352,7 +352,7 @@ body {
   color: #03154b;
 }
 
-.quiz-opt .opt-letter {
+.opt-letter {
   width: 28px;
   height: 28px;
   flex-shrink: 0;
@@ -458,6 +458,7 @@ body.focus-on .sidebar { display: none; }
   .app-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
   .brand-pane { display: none; }
   .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  .question-layout { grid-template-columns: 1fr !important; }
   .table-row { grid-template-columns: 1fr !important; }
   .table-head { display: none !important; }
   .form-pane { padding: 32px 20px; }
