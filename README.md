@@ -15,7 +15,8 @@ css/style.css the one stylesheet
 js/common.js  shared code: API requests, login details, page guards, sidebar
 js/auth.js    login, sign up, verify email, password reset, admin invite
 js/student/   one script per student page, plus student.js with shared bits
-js/*-pages.js older page code, being replaced area by area
+js/teacher/   one script per teacher page, plus teacher.js
+js/admin/     one script per admin page, plus admin.js
 Asset/        images
 vercel.json   turns on clean URLs, so /student opens student/index.html
 ```

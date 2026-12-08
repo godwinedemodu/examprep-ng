@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teachers - ExamPrep NG</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="/Asset/examprep-logo.png" />
+  <script src="/js/common.js"></script>
+  <script>requireRole("admin");</script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-area">
+      <p class="page-crumb">Admin / Teachers</p>
+      <h1 class="page-title">Teacher approvals</h1>
+      <p class="page-sub">Teachers can only create classes once you approve them. They get an email either way.</p>
+      <div id="page-alert" class="alert"></div>
+
+      <div id="status-pills" class="pill-row">
+        <button type="button" class="pill active" data-status="pending">Pending</button>
+        <button type="button" class="pill" data-status="approved">Approved</button>
+        <button type="button" class="pill" data-status="rejected">Rejected</button>
+      </div>
+
+      <div class="card table-head table-row" style="grid-template-columns: 1.3fr 1.8fr 1fr 0.9fr 1.6fr;">
+        <span>Name</span><span>Email</span><span>Signed up</span><span>Status</span><span>Action</span>
+      </div>
+      <section id="teacher-list" class="row-list" style="margin-top: 10px;"></section>
+
+      <div style="display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 20px;">
+        <button type="button" id="prev-page" class="btn btn-outline btn-small">← Previous</button>
+        <span id="page-text" class="muted"></span>
+        <button type="button" id="next-page" class="btn btn-outline btn-small">Next →</button>
+      </div>
+    </main>
+  </div>
+  <script>buildSidebar("admin", "teachers");</script>
+  <script src="/js/admin/admin.js"></script>
+  <script src="/js/admin/teachers.js"></script>
+</body>
+</html>

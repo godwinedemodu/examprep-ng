@@ -15,48 +15,38 @@
 
     <main class="main-area">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 12px; flex-wrap: wrap;">
-        <h1 style="font-size: 24px;">Manage users</h1>
-        <button type="button" class="btn btn-blue" style="width: auto; padding: 12px 24px;">+ Invite User</button>
+        <h1 style="font-size: 24px;">Manage users <span id="user-total" class="badge"></span></h1>
+        <a href="/admin/invite.html" class="btn btn-blue" style="width: auto; padding: 12px 24px;">+ Invite Admin</a>
+      </div>
+      <div id="page-alert" class="alert"></div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px;">
+        <div id="role-pills" class="pill-row" style="margin: 0;">
+          <button type="button" class="pill active" data-role="">All</button>
+          <button type="button" class="pill" data-role="student">Students</button>
+          <button type="button" class="pill" data-role="teacher">Teachers</button>
+          <button type="button" class="pill" data-role="admin">Admins</button>
+        </div>
+        <label class="input-row" style="background: #fff; margin: 0; min-width: 260px;">
+          <span>🔍</span>
+          <input type="search" id="user-search" placeholder="Search name or email" />
+        </label>
       </div>
 
-      <div style="display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap;">
-        <button type="button" class="btn btn-outline" style="width: auto; padding: 10px 26px; color: #0066eb; border-color: #93c5fd;">Students</button>
-        <button type="button" class="btn btn-outline" style="width: auto; padding: 10px 26px;">Teachers</button>
-        <button type="button" class="btn btn-outline" style="width: auto; padding: 10px 26px;">Admins</button>
+      <div class="card table-head table-row" style="grid-template-columns: 1.3fr 1.8fr 0.8fr 0.7fr 0.9fr 1.6fr;">
+        <span>Name</span><span>Email</span><span>Role</span><span>Plan</span><span>Status</span><span>Action</span>
       </div>
+      <section id="user-list" class="row-list" style="margin-top: 10px;"></section>
 
-      <section style="display: flex; flex-direction: column; gap: 12px;">
-        <header class="card" style="background: #eff6ff; display: grid; grid-template-columns: 1.2fr 2fr 1fr 1fr 0.8fr; font-weight: 700; padding: 14px 20px;">
-          <span>Name</span><span>Email</span><span>Role</span><span>Status</span><span>Action</span>
-        </header>
-
-        <article class="card" style="display: grid; grid-template-columns: 1.2fr 2fr 1fr 1fr 0.8fr; align-items: center; padding: 14px 20px;">
-          <strong>Jide A.</strong>
-          <span>jide@examprep.ng</span>
-          <span><span style="background: #fef9c3; color: #854d0e; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;">Student</span></span>
-          <span><span style="background: #eff6ff; color: #0066eb; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;">Active</span></span>
-          <span style="color: #0066eb; font-weight: 800; cursor: pointer;">•••</span>
-        </article>
-
-        <article class="card" style="display: grid; grid-template-columns: 1.2fr 2fr 1fr 1fr 0.8fr; align-items: center; padding: 14px 20px;">
-          <strong>Mrs Brown</strong>
-          <span>brown@examprep.ng</span>
-          <span><span style="background: #fef9c3; color: #854d0e; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;">Teacher</span></span>
-          <span><span style="background: #eff6ff; color: #0066eb; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;">Active</span></span>
-          <span style="color: #0066eb; font-weight: 800; cursor: pointer;">•••</span>
-        </article>
-
-        <article class="card" style="display: grid; grid-template-columns: 1.2fr 2fr 1fr 1fr 0.8fr; align-items: center; padding: 14px 20px;">
-          <strong>Mr Jeffrey</strong>
-          <span>jeffrey@examprep.ng</span>
-          <span><span style="background: #fef9c3; color: #854d0e; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;">Admin</span></span>
-          <span><span style="background: #eff6ff; color: #0066eb; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;">Active</span></span>
-          <span style="color: #0066eb; font-weight: 800; cursor: pointer;">•••</span>
-        </article>
-      </section>
+      <div style="display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 20px;">
+        <button type="button" id="prev-page" class="btn btn-outline btn-small">← Previous</button>
+        <span id="page-text" class="muted"></span>
+        <button type="button" id="next-page" class="btn btn-outline btn-small">Next →</button>
+      </div>
     </main>
   </div>
   <script>buildSidebar("admin", "users");</script>
-  <script src="/js/admin-pages.js"></script>
+  <script src="/js/admin/admin.js"></script>
+  <script src="/js/admin/users.js"></script>
 </body>
 </html>
