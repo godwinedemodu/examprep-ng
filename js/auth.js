@@ -195,6 +195,9 @@ document.addEventListener("DOMContentLoaded", function () {
   const loginForm = document.getElementById("login-form");
   if (loginForm) {
     redirectIfLoggedIn();
+    if (getQueryParam("reason") === "idle") {
+      showAlert(alertBox, "You were logged out because you were inactive for 15 minutes. Log in again to continue.", "info");
+    }
 
     loginForm.addEventListener("submit", async function (e) {
       e.preventDefault();

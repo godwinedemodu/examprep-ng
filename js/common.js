@@ -81,6 +81,7 @@ function escapeHtml(value) {
 
 function saveLogin(token, user) {
   localStorage.setItem("examprep_token", token);
+  localStorage.setItem("examprep_last_active", Date.now());
   saveUser(user);
 }
 
@@ -102,16 +103,27 @@ function clearLogin() {
   localStorage.removeItem("examprep_user_data");
   localStorage.removeItem("examprep_user");
   localStorage.removeItem("examprep_last_result");
+  localStorage.removeItem("examprep_last_active");
 }
 
-async function logout() {
+// reason "idle" tells the login page why you were logged out
+async function logout(reason) {
   try {
     await apiRequest("/auth/logout", "POST");
   } catch (e) {
     // log out here anyway
   }
   clearLogin();
-  window.location.href = "/login.html";
+  window.location.href = reason === "idle" ? "/login.html?reason=idle" : "/login.html";
+}
+
+async function confirmLogout() {
+  const ok = await askConfirm("You're about to log out of ExamPrep NG. Do you want to continue?", {
+    title: "Log out?",
+    okText: "Log out",
+    danger: true
+  });
+  if (ok) logout();
 }
 
 function homeFor(role) {
@@ -133,6 +145,7 @@ function requireRole(role) {
     window.location.replace(homeFor(user.role));
     return false;
   }
+  startIdleWatch();
   return true;
 }
 
@@ -194,8 +207,151 @@ function buildSidebar(role, activeKey) {
 
   document.getElementById("logout-link").addEventListener("click", function (e) {
     e.preventDefault();
+    confirmLogout();
+  });
+}
+
+// ---------- Confirm box ----------
+
+// Styled confirm(). Use it with await. options: title, okText, cancelText, danger
+function askConfirm(message, options) {
+  options = options || {};
+
+  return new Promise(function (resolve) {
+    const backdrop = document.createElement("div");
+    backdrop.className = "modal-backdrop";
+    backdrop.innerHTML = `
+      <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <h2 id="modal-title" class="modal-title"></h2>
+        <p class="modal-text"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline modal-cancel"></button>
+          <button type="button" class="btn ${options.danger ? "btn-danger" : "btn-blue"} modal-ok"></button>
+        </div>
+      </div>`;
+
+    // textContent, so names from the API can't add HTML
+    backdrop.querySelector(".modal-title").textContent = options.title || "Are you sure?";
+    backdrop.querySelector(".modal-text").textContent = message;
+    backdrop.querySelector(".modal-ok").textContent = options.okText || "Yes, continue";
+    backdrop.querySelector(".modal-cancel").textContent = options.cancelText || "Cancel";
+
+    function close(answer) {
+      document.removeEventListener("keydown", onKey);
+      backdrop.remove();
+      resolve(answer);
+    }
+    function onKey(e) {
+      if (e.key === "Escape") close(false);
+    }
+
+    backdrop.querySelector(".modal-ok").addEventListener("click", function () { close(true); });
+    backdrop.querySelector(".modal-cancel").addEventListener("click", function () { close(false); });
+    backdrop.addEventListener("click", function (e) {
+      if (e.target === backdrop) close(false);
+    });
+    document.addEventListener("keydown", onKey);
+
+    document.body.appendChild(backdrop);
+    backdrop.querySelector(".modal-ok").focus();
+  });
+}
+
+// ---------- Log out when idle ----------
+
+// After 15 idle minutes we ask if you're still there, then log out after 1 more minute.
+// The time is kept in localStorage so activity in any tab counts.
+const IDLE_LIMIT = 15 * 60 * 1000;
+const IDLE_COUNTDOWN = 60 * 1000;
+let idleBox = null;
+let lastSaved = 0;
+
+function lastActive() {
+  return Number(localStorage.getItem("examprep_last_active")) || 0;
+}
+
+function markActive() {
+  if (idleBox) return; // only the button counts once the box is open
+  const now = Date.now();
+  // coming back after the limit doesn't count, the box shows first
+  if (now - lastActive() >= IDLE_LIMIT) {
+    checkIdle();
+    return;
+  }
+  if (now - lastSaved < 5000) return;
+  lastSaved = now;
+  localStorage.setItem("examprep_last_active", now);
+}
+
+function showIdleBox() {
+  idleBox = document.createElement("div");
+  idleBox.className = "modal-backdrop";
+  idleBox.innerHTML = `
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="idle-title" style="text-align: center;">
+      <h2 id="idle-title" class="modal-title">Are you still there?</h2>
+      <p class="modal-text">You haven't done anything for 15 minutes. For your safety you'll be logged out in</p>
+      <p id="idle-count" class="idle-count">60</p>
+      <div class="modal-actions" style="justify-content: center;">
+        <button type="button" class="btn btn-outline" id="idle-logout">Log out now</button>
+        <button type="button" class="btn btn-blue" id="idle-stay">I'm still here</button>
+      </div>
+    </div>`;
+  document.body.appendChild(idleBox);
+
+  idleBox.querySelector("#idle-stay").addEventListener("click", function () {
+    lastSaved = Date.now();
+    localStorage.setItem("examprep_last_active", lastSaved);
+    hideIdleBox();
+  });
+  idleBox.querySelector("#idle-logout").addEventListener("click", function () {
     logout();
   });
+  idleBox.querySelector("#idle-stay").focus();
+}
+
+function hideIdleBox() {
+  if (idleBox) idleBox.remove();
+  idleBox = null;
+}
+
+function checkIdle() {
+  // logged out in another tab
+  if (!localStorage.getItem("examprep_token")) {
+    window.location.replace("/login.html");
+    return;
+  }
+
+  const idleFor = Date.now() - lastActive();
+  if (idleFor >= IDLE_LIMIT + IDLE_COUNTDOWN) {
+    clearInterval(idleTimer);
+    logout("idle");
+  } else if (idleFor >= IDLE_LIMIT) {
+    if (!idleBox && document.body) showIdleBox();
+    if (idleBox) {
+      const secondsLeft = Math.ceil((IDLE_LIMIT + IDLE_COUNTDOWN - idleFor) / 1000);
+      idleBox.querySelector("#idle-count").textContent = secondsLeft;
+    }
+  } else if (idleBox) {
+    // "I'm still here" was clicked in another tab
+    hideIdleBox();
+  }
+}
+
+let idleTimer = null;
+
+function startIdleWatch() {
+  if (idleTimer) return;
+  if (!lastActive()) localStorage.setItem("examprep_last_active", Date.now());
+
+  ["mousemove", "mousedown", "keydown", "scroll", "touchstart"].forEach(function (name) {
+    window.addEventListener(name, markActive, { passive: true });
+  });
+  // browsers slow timers in background tabs, so check as soon as the tab is back
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) checkIdle();
+  });
+  idleTimer = setInterval(checkIdle, 1000);
+  checkIdle();
 }
 
 // ---------- Small helpers ----------

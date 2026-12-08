@@ -36,6 +36,12 @@ async function loadBookmarks() {
       disableOptions(card);
 
       card.querySelector(".bookmark-btn").addEventListener("click", async function () {
+        const ok = await askConfirm("This question will be removed from your bookmarks.", {
+          title: "Remove bookmark?",
+          okText: "Remove",
+          danger: true
+        });
+        if (!ok) return;
         try {
           await apiRequest("/questions/" + q._id + "/bookmark", "POST");
           loadBookmarks();

@@ -122,6 +122,7 @@ body {
 .btn-blue { background: #0066eb; color: #fff; }
 .btn-navy { background: #03154b; color: #fff; }
 .btn-outline { background: #fff; color: #03154b; border: 1.5px solid #94a3b8; }
+.btn-danger { background: #dc2626; color: #fff; }
 
 .otp-row {
   display: flex;
@@ -449,14 +450,63 @@ body {
   padding: 0;
 }
 
+/* confirm box and the idle warning */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 21, 75, 0.55);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.modal-box {
+  background: #fff;
+  border-radius: 20px;
+  padding: 28px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 20px 50px rgba(3, 21, 75, 0.3);
+}
+
+.modal-title { font-size: 20px; margin-bottom: 10px; }
+.modal-text { color: #475569; line-height: 1.5; margin-bottom: 22px; white-space: pre-line; }
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.modal-actions .btn { width: auto; padding: 12px 22px; }
+
+.idle-count {
+  font-size: 44px;
+  font-weight: 800;
+  color: #dc2626;
+  margin: -10px 0 18px;
+}
+
 /* focus mode hides the sidebar */
 body.focus-on .app-shell { grid-template-columns: 1fr; }
 body.focus-on .sidebar { display: none; }
 
 @media (max-width: 900px) {
-  .auth-split { grid-template-columns: 1fr; }
+  .auth-split { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  /* the 6 code boxes shrink to fit small phones */
+  .otp-row { gap: 6px; }
+  .otp-row input { flex: 1; min-width: 0; max-width: 48px; }
   .app-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
-  .brand-pane { display: none; }
+  /* on phones the brand image sits on top as a banner */
+  .brand-pane {
+    padding: 0;
+    aspect-ratio: 65 / 37;
+    background: #03154b url("../Asset/brand-bg.png") center 15px / 50% auto no-repeat;
+    border-radius: 0 0 28px 28px;
+  }
+  .brand-pane .hero-art { display: none; }
   .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
   .question-layout { grid-template-columns: 1fr !important; }
   .table-row { grid-template-columns: 1fr !important; }
