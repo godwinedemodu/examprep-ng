@@ -64,16 +64,23 @@ async function loadUsers() {
 
       const actBtn = row.querySelector(".act-btn");
       if (actBtn) {
-        actBtn.addEventListener("click", function () {
+        actBtn.addEventListener("click", async function () {
           const turnOn = actBtn.dataset.active === "true";
-          if (!turnOn && !confirm("Turn off " + u.full_name + "'s account? They won't be able to log in.")) return;
-          updateUser(u._id, { is_active: turnOn }, actBtn);
+          const ok = turnOn
+            ? await askConfirm(u.full_name + " will be able to log in again.", { title: "Turn this account on?", okText: "Turn on" })
+            : await askConfirm(u.full_name + " won't be able to log in until you turn the account back on.", { title: "Turn this account off?", okText: "Turn off", danger: true });
+          if (ok) updateUser(u._id, { is_active: turnOn }, actBtn);
         });
       }
       const planBtn = row.querySelector(".plan-btn");
       if (planBtn) {
-        planBtn.addEventListener("click", function () {
-          updateUser(u._id, { plan_tier: planBtn.dataset.plan }, planBtn);
+        planBtn.addEventListener("click", async function () {
+          const toPro = planBtn.dataset.plan === "pro";
+          const ok = await askConfirm(
+            toPro ? u.full_name + " will get Pro with no daily limits." : u.full_name + " will go back to the Free plan and its daily limits.",
+            { title: toPro ? "Move to Pro?" : "Move to Free?", okText: toPro ? "Make Pro" : "Make Free", danger: !toPro }
+          );
+          if (ok) updateUser(u._id, { plan_tier: planBtn.dataset.plan }, planBtn);
         });
       }
       list.appendChild(row);

@@ -35,6 +35,11 @@ async function closeReport(report, action, card) {
     return;
   }
 
+  const ok = action === "resolve"
+    ? await askConfirm("The student will get an email with your note.", { title: "Resolve this report?", okText: "Resolve" })
+    : await askConfirm("The student will get an email with your note saying the question is correct.", { title: "Reject this report?", okText: "Reject", danger: true });
+  if (!ok) return;
+
   const btn = card.querySelector(action === "resolve" ? ".resolve-btn" : ".reject-btn");
   try {
     setLoading(btn, true, "Saving...");

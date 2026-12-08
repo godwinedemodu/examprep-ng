@@ -16,6 +16,11 @@ const STATUS_BUTTONS = {
   published: { text: "Publish", cls: "btn-blue" },
   draft: { text: "Back to draft", cls: "btn-outline" }
 };
+const STATUS_CONFIRM = {
+  reviewed: { title: "Mark as reviewed?", text: "This says the question has been checked and is ready to publish." },
+  published: { title: "Publish this question?", text: "Students will start seeing it in practice and mock exams." },
+  draft: { title: "Move back to draft?", text: "Students will stop seeing this question until it's published again." }
+};
 
 async function loadSubjects(examId, chosen) {
   const select = document.getElementById("subject-select");
@@ -181,6 +186,12 @@ async function saveQuestion(e) {
 async function changeStatus(next, btn) {
   const alertBox = document.getElementById("page-alert");
   hideAlert(alertBox);
+  const ok = await askConfirm(STATUS_CONFIRM[next].text, {
+    title: STATUS_CONFIRM[next].title,
+    okText: STATUS_BUTTONS[next].text,
+    danger: next === "draft"
+  });
+  if (!ok) return;
   try {
     setLoading(btn, true, "Saving...");
     const res = await apiRequest("/admin/questions/" + questionId + "/status", "PATCH", { status: next });

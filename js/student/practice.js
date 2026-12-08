@@ -244,9 +244,11 @@ async function answer(label) {
 
 async function finishPractice() {
   const left = session.questions.length - answeredCount();
-  if (left > 0 && !confirm("You have " + left + " unanswered question(s). Finish anyway?")) {
-    return;
-  }
+  const message = left > 0
+    ? "You have " + left + " unanswered question(s). They'll count as skipped."
+    : "You've answered every question. Ready to see your result?";
+  const ok = await askConfirm(message, { title: "Finish this practice?", okText: "Finish" });
+  if (!ok) return;
 
   const btn = document.getElementById("finish-btn");
   try {

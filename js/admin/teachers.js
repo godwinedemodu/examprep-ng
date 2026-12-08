@@ -6,7 +6,10 @@ let status = "pending";
 async function review(teacher, decision, button) {
   const alertBox = document.getElementById("page-alert");
   hideAlert(alertBox);
-  if (decision === "rejected" && !confirm("Reject " + teacher.full_name + "? They won't be able to create classes.")) return;
+  const ok = decision === "approved"
+    ? await askConfirm(teacher.full_name + " will be able to create classes and set assignments. They'll get an email.", { title: "Approve this teacher?", okText: "Approve" })
+    : await askConfirm(teacher.full_name + " won't be able to create classes. They'll get an email.", { title: "Reject this teacher?", okText: "Reject", danger: true });
+  if (!ok) return;
 
   try {
     setLoading(button, true, "Saving...");

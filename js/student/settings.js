@@ -54,7 +54,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
   });
 
-  document.getElementById("logout-btn").addEventListener("click", logout);
+  document.getElementById("logout-btn").addEventListener("click", confirmLogout);
 
   try {
     const user = await loadStudent();
