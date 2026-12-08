@@ -135,10 +135,12 @@ async function submitMock(timeUp) {
   if (!timeUp) {
     const unanswered = session.questions.filter(function (q) { return !q.selected_option; }).length;
     const flagged = session.questions.filter(function (q) { return q.is_flagged_for_review; }).length;
-    let message = "Submit your mock now?";
+    let message = "You can't change your answers after you submit.";
     if (unanswered) message += "\n" + unanswered + " question(s) not answered.";
     if (flagged) message += "\n" + flagged + " question(s) flagged for review.";
-    if (!confirm(message)) return;
+    const ok = await askConfirm(message, { title: "Submit your mock?", okText: "Submit" });
+    // the timer may have submitted it while the box was open
+    if (!ok || finishing) return;
   }
 
   finishing = true;

@@ -9,8 +9,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const cancelSubBtn = document.getElementById("cancel-sub-btn");
   if (cancelSubBtn) {
-    cancelSubBtn.addEventListener("click", function () {
-      if (confirm("Are you sure you want to cancel your Premium subscription?")) {
+    cancelSubBtn.addEventListener("click", async function () {
+      const ok = await askConfirm("You'll lose Premium features at the end of this billing period.", {
+        title: "Cancel your Premium subscription?",
+        okText: "Cancel subscription",
+        cancelText: "Keep Premium",
+        danger: true
+      });
+      if (ok) {
         alert("Your subscription has been scheduled for cancellation.");
       }
     });
