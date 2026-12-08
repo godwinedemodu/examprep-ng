@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verify Email - ExamPrep NG</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="/Asset/examprep-logo.png" />
+</head>
+<body>
+  <main class="auth-split">
+    <section class="brand-pane">
+      <div class="hero-art">
+        <img src="/Asset/students-illustration.png" alt="Students studying together" />
+      </div>
+    </section>
+
+    <section class="form-pane">
+      <a href="/login.html" class="top-login-pill">Log in</a>
+
+      <div class="auth-box" style="text-align: center;">
+        <h1 class="navy">Enter Verification Code</h1>
+        <p class="sub">We have sent a 6-digit code to <strong id="pending-email">your email</strong></p>
+
+        <div id="form-alert" class="alert"></div>
+
+        <form id="otp-form" class="card">
+          <div class="otp-row">
+            <input type="text" maxlength="1" inputmode="numeric" aria-label="Digit 1" />
+            <input type="text" maxlength="1" inputmode="numeric" aria-label="Digit 2" />
+            <input type="text" maxlength="1" inputmode="numeric" aria-label="Digit 3" />
+            <input type="text" maxlength="1" inputmode="numeric" aria-label="Digit 4" />
+            <input type="text" maxlength="1" inputmode="numeric" aria-label="Digit 5" />
+            <input type="text" maxlength="1" inputmode="numeric" aria-label="Digit 6" />
+          </div>
+          <p id="otp-error" class="otp-error"></p>
+
+          <p style="font-size: 13px; color: #334155; margin-bottom: 22px;">
+            ⏱ The code expires in 10 minutes. Didn't get it? Check your spam folder or resend it.
+          </p>
+
+          <button type="submit" class="btn btn-navy" style="margin-bottom: 12px;">Verify Email</button>
+          <button type="button" id="resend-otp-btn" class="btn btn-outline">Resend Code</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script src="/js/common.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

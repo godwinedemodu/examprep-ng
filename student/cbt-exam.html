@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBT Exam - ExamPrep NG</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="/Asset/examprep-logo.png" />
+  <script src="/js/common.js"></script>
+  <script>requireRole("student");</script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-area">
+      <a href="/student/" style="text-decoration: none; font-size: 22px; color: #03154b; display: inline-block; margin-bottom: 12px;">←</a>
+      <h1 style="font-size: 22px; margin-bottom: 24px;">CBT Exam</h1>
+
+      <section class="grid-2" style="align-items: center;">
+        <article class="card" style="background: #f1f5f9; border: none; padding: 36px 28px;">
+          <h2 style="font-size: 20px; margin-bottom: 24px;">Mathematics CBT Practice Test</h2>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 18px; font-size: 15px; font-weight: 600; margin-bottom: 32px;">
+            <li>🕒 Total Questions: 80</li>
+            <li>🕒 Duration: 60 Minutes</li>
+            <li>🕒 Passing Score: 50%</li>
+          </ul>
+          <a href="/student/practice.html" class="btn btn-blue" style="max-width: 240px;">Start Exam →</a>
+        </article>
+
+        <div style="text-align: center;">
+          <img src="/Asset/students-illustration.png" alt="CBT Exam Workspace" style="max-width: 100%; border-radius: 16px;" />
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>buildSidebar("student", "mock");</script>
+  <script src="/js/student-pages.js"></script>
+</body>
+</html>
