@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Submissions - ExamPrep NG</title>
+  <title>Results - ExamPrep NG</title>
   <link rel="stylesheet" href="/css/style.css" />
   <link rel="icon" href="/Asset/examprep-logo.png" />
   <script src="/js/common.js"></script>
@@ -14,54 +14,34 @@
     <aside class="sidebar" id="sidebar"></aside>
 
     <main class="main-area">
-      <h1 style="font-size: 24px; margin-bottom: 18px;">Submissions - Mathematics Quiz 1</h1>
-
-      <div style="display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap;">
-        <button type="button" class="btn btn-outline" style="width: auto; padding: 10px 22px; color: #0066eb; border-color: #93c5fd;">All (45)</button>
-        <button type="button" class="btn btn-outline" style="width: auto; padding: 10px 22px;">Received (10)</button>
-        <button type="button" class="btn btn-outline" style="width: auto; padding: 10px 22px;">Pending (27)</button>
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 6px;">
+        <h1 id="result-title" class="page-title">Results</h1>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <select id="class-select" class="field" style="width: auto; margin: 0;"></select>
+          <button type="button" id="csv-btn" class="btn btn-outline btn-small">⬇ Download CSV</button>
+        </div>
       </div>
+      <p id="result-sub" class="page-sub"></p>
+      <div id="page-alert" class="alert"></div>
 
-      <section style="display: flex; flex-direction: column; gap: 12px;">
-        <header class="card" style="background: #eff6ff; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr; font-weight: 700; padding: 14px 20px;">
-          <span>Student</span><span>Score</span><span>Time</span><span>Status</span><span>Action</span>
-        </header>
-
-        <article class="card" style="display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr; align-items: center; padding: 14px 20px;">
-          <strong>Jide A.</strong>
-          <span>85%</span>
-          <span>12m 10s</span>
-          <span><span style="background: #dcfce7; color: #16a34a; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;">Received</span></span>
-          <span><a href="/student/quiz-result.html" style="background: #eff6ff; color: #0066eb; padding: 6px 16px; border-radius: 99px; font-size: 12px; font-weight: 700; text-decoration: none;">View</a></span>
+      <div id="results-area">
+        <article class="card" style="margin-bottom: 20px; background: #fef2f2; border-color: #fecaca;">
+          <h2 style="font-size: 16px; margin-bottom: 10px;">Topics the class finds hard</h2>
+          <div id="weak-topics" style="display: flex; flex-direction: column; gap: 8px;"></div>
         </article>
 
-        <article class="card" style="display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr; align-items: center; padding: 14px 20px;">
-          <strong>Chidinma O.</strong>
-          <span>90%</span>
-          <span>10m 45s</span>
-          <span><span style="background: #dcfce7; color: #16a34a; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;">Received</span></span>
-          <span><a href="/student/quiz-result.html" style="background: #eff6ff; color: #0066eb; padding: 6px 16px; border-radius: 99px; font-size: 12px; font-weight: 700; text-decoration: none;">View</a></span>
-        </article>
+        <section id="result-list" style="display: flex; flex-direction: column; gap: 18px;"></section>
 
-        <article class="card" style="display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr; align-items: center; padding: 14px 20px;">
-          <strong>Tunde B.</strong>
-          <span>—</span>
-          <span>—</span>
-          <span><span style="background: #fef9c3; color: #ca8a04; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;">Pending</span></span>
-          <span><a href="/student/quiz-result.html" style="background: #eff6ff; color: #0066eb; padding: 6px 14px; border-radius: 99px; font-size: 12px; font-weight: 700; text-decoration: none;">Review</a></span>
-        </article>
-
-        <article class="card" style="display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr; align-items: center; padding: 14px 20px;">
-          <strong>Amaka K.</strong>
-          <span>—</span>
-          <span>—</span>
-          <span><span style="background: #fef9c3; color: #ca8a04; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;">Pending</span></span>
-          <span><a href="/student/quiz-result.html" style="background: #eff6ff; color: #0066eb; padding: 6px 14px; border-radius: 99px; font-size: 12px; font-weight: 700; text-decoration: none;">Review</a></span>
-        </article>
-      </section>
+      <div style="display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 20px;">
+        <button type="button" id="prev-page" class="btn btn-outline btn-small">← Previous</button>
+        <span id="page-text" class="muted"></span>
+        <button type="button" id="next-page" class="btn btn-outline btn-small">Next →</button>
+      </div>
+      </div>
     </main>
   </div>
   <script>buildSidebar("teacher", "results");</script>
-  <script src="/js/teacher-pages.js"></script>
+  <script src="/js/teacher/teacher.js"></script>
+  <script src="/js/teacher/results.js"></script>
 </body>
 </html>
