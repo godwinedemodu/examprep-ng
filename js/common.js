@@ -150,6 +150,7 @@ const SIDEBAR_LINKS = {
     { key: "dashboard", label: "Dashboard", href: "/student/" },
     { key: "practice", label: "Practice", href: "/student/subjects.html" },
     { key: "mock", label: "Mock Exam", href: "/student/cbt-exam.html" },
+    { key: "history", label: "History", href: "/student/history.html" },
     { key: "analytics", label: "Analytics", href: "/student/analytics.html" },
     { key: "bookmarks", label: "Bookmarks", href: "/student/bookmarks.html" },
     { key: "focus", label: "Focus Mode", href: "/student/focus-mode.html" },
