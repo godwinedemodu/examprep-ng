@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacher Dashboard - ExamPrep NG</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="/Asset/examprep-logo.png" />
+  <script src="/js/common.js"></script>
+  <script>requireRole("teacher");</script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-area">
+      <h1 id="welcome" style="font-size: 26px; margin-bottom: 24px;">Welcome 👋</h1>
+      <div id="page-alert" class="alert"></div>
+
+      <article id="approval-box" class="card" style="display: none; background: #fef9c3; border-color: #fde68a; max-width: 640px; padding: 28px;">
+        <div style="font-size: 36px; margin-bottom: 10px;">⏳</div>
+        <h2 id="approval-title" style="font-size: 20px; margin-bottom: 8px;">Your account is waiting for approval</h2>
+        <p id="approval-text" style="line-height: 1.6;">An admin needs to approve teacher accounts before you can create classes and set assignments. We'll email you once it's done. Then just refresh this page.</p>
+      </article>
+
+      <div id="teacher-home" style="display: none;">
+        <section class="grid-4" style="margin-bottom: 32px;">
+          <article class="card" style="text-align: center;">
+            <div style="font-size: 26px; margin-bottom: 6px;">🏫</div>
+            <p id="stat-classes" style="font-size: 26px; font-weight: 800;">0</p>
+            <p style="font-size: 13px; color: #475569; font-weight: 600;">Classes</p>
+          </article>
+          <article class="card" style="text-align: center;">
+            <div style="font-size: 26px; margin-bottom: 6px;">🎓</div>
+            <p id="stat-students" style="font-size: 26px; font-weight: 800;">0</p>
+            <p style="font-size: 13px; color: #475569; font-weight: 600;">Students</p>
+          </article>
+          <article class="card" style="text-align: center;">
+            <div style="font-size: 26px; margin-bottom: 6px;">☑️</div>
+            <p id="stat-assignments" style="font-size: 26px; font-weight: 800;">0</p>
+            <p style="font-size: 13px; color: #475569; font-weight: 600;">Assignments</p>
+          </article>
+          <article class="card" style="text-align: center;">
+            <div style="font-size: 26px; margin-bottom: 6px;">📄</div>
+            <p id="stat-average" style="font-size: 26px; font-weight: 800;">-</p>
+            <p style="font-size: 13px; color: #475569; font-weight: 600;">Avg Score</p>
+          </article>
+        </section>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 12px; flex-wrap: wrap;">
+          <h2 style="font-size: 18px; color: #0066eb;">Upcoming Deadlines</h2>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="/teacher/classes.html" class="btn btn-outline" style="width: auto; padding: 12px 24px; border-radius: 99px;">Create Class +</a>
+            <a href="/teacher/assign.html" class="btn btn-blue" style="width: auto; padding: 12px 24px; border-radius: 99px;">Create Assignment +</a>
+          </div>
+        </div>
+
+        <section id="upcoming-list" style="display: flex; flex-direction: column; gap: 14px;"></section>
+      </div>
+    </main>
+  </div>
+  <script>buildSidebar("teacher", "dashboard");</script>
+  <script src="/js/teacher/teacher.js"></script>
+  <script src="/js/teacher/dashboard.js"></script>
+</body>
+</html>

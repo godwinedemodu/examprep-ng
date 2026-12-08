@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Results - ExamPrep NG</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="/Asset/examprep-logo.png" />
+  <script src="/js/common.js"></script>
+  <script>requireRole("teacher");</script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-area">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 6px;">
+        <h1 id="result-title" class="page-title">Results</h1>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <select id="class-select" class="field" style="width: auto; margin: 0;"></select>
+          <button type="button" id="csv-btn" class="btn btn-outline btn-small">⬇ Download CSV</button>
+        </div>
+      </div>
+      <p id="result-sub" class="page-sub"></p>
+      <div id="page-alert" class="alert"></div>
+
+      <div id="results-area">
+        <article class="card" style="margin-bottom: 20px; background: #fef2f2; border-color: #fecaca;">
+          <h2 style="font-size: 16px; margin-bottom: 10px;">Topics the class finds hard</h2>
+          <div id="weak-topics" style="display: flex; flex-direction: column; gap: 8px;"></div>
+        </article>
+
+        <section id="result-list" style="display: flex; flex-direction: column; gap: 18px;"></section>
+
+      <div style="display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 20px;">
+        <button type="button" id="prev-page" class="btn btn-outline btn-small">← Previous</button>
+        <span id="page-text" class="muted"></span>
+        <button type="button" id="next-page" class="btn btn-outline btn-small">Next →</button>
+      </div>
+      </div>
+    </main>
+  </div>
+  <script>buildSidebar("teacher", "results");</script>
+  <script src="/js/teacher/teacher.js"></script>
+  <script src="/js/teacher/results.js"></script>
+</body>
+</html>

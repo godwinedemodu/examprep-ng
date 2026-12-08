@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Successful - ExamPrep NG</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="/Asset/examprep-logo.png" />
+  <script src="/js/common.js"></script>
+  <script>requireRole("student");</script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-area" style="display: grid; place-items: center; text-align: center;">
+      <section style="max-width: 480px; width: 100%;">
+        <div style="width: 104px; height: 104px; border-radius: 50%; background: #38a147; color: #fff; font-size: 54px; display: grid; place-items: center; margin: 0 auto 24px;">
+          ✔
+        </div>
+
+        <h1 style="font-size: 28px; margin-bottom: 10px;">Payment Successful!</h1>
+        <p style="font-size: 15px; font-weight: 600; color: #334155; line-height: 1.6; margin-bottom: 32px;">
+          Your Premium subscription has been activated<br />
+          Enjoy unlimited access to all features
+        </p>
+
+        <a href="/student/" class="btn btn-blue" style="max-width: 280px; margin: 0 auto 20px;">Go to Dashboard →</a>
+
+        <div>
+          <a href="/student/manage-subscription.html" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #03154b; font-weight: 700; font-size: 15px;">
+            📄 View Receipt
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>buildSidebar("student", "premium");</script>
+  <script src="/js/student/payment.js"></script>
+</body>
+</html>

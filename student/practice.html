@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Practice - ExamPrep NG</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="/Asset/examprep-logo.png" />
+  <script src="/js/common.js"></script>
+  <script>requireRole("student");</script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-area">
+      <div id="page-alert" class="alert"></div>
+
+      <section id="setup" style="display: none; max-width: 620px;">
+        <a href="/student/subjects.html" style="text-decoration: none; font-size: 22px; color: #03154b; display: inline-block; margin-bottom: 12px;">←</a>
+        <h1 class="page-title">Start a practice</h1>
+        <p class="page-sub">You'll see the right answer and why after each question.</p>
+
+        <form id="setup-form" class="card">
+          <label class="field-label" for="subject-select">Subject</label>
+          <select id="subject-select" name="subject" class="field"></select>
+
+          <label class="field-label" for="topic-select">Topic</label>
+          <select id="topic-select" name="topic" class="field"></select>
+
+          <label style="display: flex; gap: 8px; align-items: center; font-size: 14px; margin-bottom: 14px;">
+            <input type="checkbox" id="weak-only" name="weak_only" />
+            Only my weak topics
+          </label>
+
+          <div id="year-field" style="display: none;">
+            <label class="field-label" for="year-select">Year</label>
+            <select id="year-select" name="year" class="field"></select>
+          </div>
+
+          <label class="field-label" for="question-count">Number of questions (1 to 50)</label>
+          <input type="number" id="question-count" name="question_count" class="field" min="1" max="50" value="10" required />
+
+          <p id="left-today" class="muted" style="margin-bottom: 16px;"></p>
+          <button type="submit" class="btn btn-blue">Start Practice →</button>
+        </form>
+      </section>
+
+      <section id="runner" style="display: none;">
+        <header class="card" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 20px; margin-bottom: 24px;">
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <a href="/student/subjects.html" style="text-decoration: none; font-size: 20px; color: #03154b;">←</a>
+            <strong id="q-count">Question 1</strong>
+            <span id="q-progress" class="badge"></span>
+          </div>
+          <button type="button" id="finish-btn" class="btn btn-navy btn-small">Finish Practice</button>
+        </header>
+
+        <section class="grid-2" style="align-items: start;">
+          <div id="q-card"></div>
+
+          <div>
+            <article id="feedback" class="card" style="display: none;"></article>
+            <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 12px; margin-top: 20px;">
+              <button type="button" id="prev-btn" class="btn btn-outline">← Previous</button>
+              <button type="button" id="next-btn" class="btn btn-blue">Next Question →</button>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script>buildSidebar("student", "practice");</script>
+  <script src="/js/student/student.js"></script>
+  <script src="/js/student/practice.js"></script>
+</body>
+</html>

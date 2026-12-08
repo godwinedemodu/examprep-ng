@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings - ExamPrep NG</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="/Asset/examprep-logo.png" />
+  <script src="/js/common.js"></script>
+  <script>requireRole("student");</script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-area">
+      <p class="page-crumb">Home / Settings</p>
+      <h1 class="page-title">Settings</h1>
+      <p class="page-sub">Your account, your exam and how the app works for you.</p>
+      <div id="page-alert" class="alert"></div>
+
+      <section class="grid-2" style="align-items: start;">
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <article class="card">
+            <h2 style="font-size: 17px; margin-bottom: 14px;">Profile</h2>
+            <div style="display: grid; grid-template-columns: 130px 1fr; gap: 10px; font-size: 14px;">
+              <span class="muted">Name</span><strong id="set-name"></strong>
+              <span class="muted">Email</span><strong id="set-email"></strong>
+              <span class="muted">Member since</span><strong id="set-joined"></strong>
+              <span class="muted">Plan</span><span><span id="set-plan"></span> <a id="plan-link" href="#" class="link-btn" style="text-decoration: none; margin-left: 8px;"></a></span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+              <h2 style="font-size: 17px;">Exam and subjects</h2>
+              <a href="/student/onboarding.html" class="btn btn-outline btn-small">Change</a>
+            </div>
+            <div style="display: grid; grid-template-columns: 130px 1fr; gap: 10px; font-size: 14px;">
+              <span class="muted">Exam</span><strong id="set-exam"></strong>
+              <span class="muted">Subjects</span><strong id="set-subjects"></strong>
+            </div>
+          </article>
+
+          <article class="card">
+            <label style="display: flex; justify-content: space-between; align-items: center; gap: 16px; cursor: pointer;">
+              <span>
+                <strong style="font-size: 16px;">Focus mode</strong>
+                <span class="muted" style="display: block;">Hide the sidebar during practice and mock exams</span>
+              </span>
+              <input type="checkbox" id="focus-toggle" style="width: 22px; height: 22px;" />
+            </label>
+          </article>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <article class="card">
+            <h2 style="font-size: 17px; margin-bottom: 4px;">Used today</h2>
+            <p class="muted" style="margin-bottom: 14px;">Free limits reset every midnight</p>
+            <div id="usage-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
+          </article>
+
+          <button type="button" id="logout-btn" class="btn btn-outline" style="color: #dc2626; border-color: #fecaca;">Log out</button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>buildSidebar("student", "settings");</script>
+  <script src="/js/student/student.js"></script>
+  <script src="/js/student/settings.js"></script>
+</body>
+</html>

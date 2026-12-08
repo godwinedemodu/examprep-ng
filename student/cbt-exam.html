@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mock Exam - ExamPrep NG</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="/Asset/examprep-logo.png" />
+  <script src="/js/common.js"></script>
+  <script>requireRole("student");</script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-area">
+      <a href="/student/" style="text-decoration: none; font-size: 22px; color: #03154b; display: inline-block; margin-bottom: 12px;">←</a>
+      <h1 style="font-size: 22px; margin-bottom: 24px;">CBT Mock Exam</h1>
+      <div id="page-alert" class="alert"></div>
+
+      <section class="grid-2" style="align-items: center;">
+        <article id="start-box" class="card" style="background: #f1f5f9; border: none; padding: 36px 28px;">
+          <h2 id="mock-title" style="font-size: 20px; margin-bottom: 20px;">Mock Exam</h2>
+
+          <label class="field-label" for="mock-subject">Subject</label>
+          <select id="mock-subject" class="field" style="background: #fff;"></select>
+
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 15px; font-weight: 600; margin: 10px 0 24px;">
+            <li id="mock-count">🕒 Total Questions: -</li>
+            <li id="mock-time">🕒 Duration: -</li>
+            <li id="mocks-left">🕒 Mocks left today: -</li>
+          </ul>
+          <p class="muted" style="margin-bottom: 20px;">The timer keeps running if you leave the page. When time runs out your answers are submitted for you. You'll see the answers after you submit.</p>
+          <button type="button" id="start-mock-btn" class="btn btn-blue" style="max-width: 240px;">Start Exam →</button>
+        </article>
+
+        <article id="resume-box" class="card" style="display: none; background: #fef9c3; border-color: #fde68a; padding: 36px 28px;">
+          <h2 style="font-size: 20px; margin-bottom: 12px;">You have a mock running</h2>
+          <p id="resume-text" style="margin-bottom: 20px;"></p>
+          <a id="resume-link" href="#" class="btn btn-blue" style="max-width: 240px;">Continue Mock →</a>
+        </article>
+
+        <div style="text-align: center;">
+          <img src="/Asset/students-illustration.png" alt="Students preparing for an exam" style="max-width: 100%; border-radius: 16px;" />
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>buildSidebar("student", "mock");</script>
+  <script src="/js/student/student.js"></script>
+  <script src="/js/student/mock-start.js"></script>
+</body>
+</html>

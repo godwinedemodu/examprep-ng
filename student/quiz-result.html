@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Result - ExamPrep NG</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="/Asset/examprep-logo.png" />
+  <script src="/js/common.js"></script>
+  <script>requireRole("student");</script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-area">
+      <div id="page-alert" class="alert"></div>
+
+      <section id="result-box" style="display: none; max-width: 480px; width: 100%; margin: 0 auto; text-align: center;">
+        <div id="result-icon" style="font-size: 72px; margin-bottom: 12px;">🏆</div>
+        <h1 id="result-title" style="font-size: 32px; margin-bottom: 4px;">Completed!</h1>
+        <p id="result-subject" class="muted" style="margin-bottom: 8px;"></p>
+        <p id="score-heading" style="font-size: 22px; font-weight: 800; margin-bottom: 24px;">You Scored 0%</p>
+
+        <svg width="84" height="84" viewBox="0 0 84 84" style="margin: 0 auto 24px; display: block;">
+          <circle cx="42" cy="42" r="34" fill="none" stroke="#dbeafe" stroke-width="7" />
+          <circle id="score-ring" cx="42" cy="42" r="34" fill="none" stroke="#0066eb" stroke-width="7" stroke-dasharray="214" stroke-dashoffset="214" stroke-linecap="round" transform="rotate(-90 42 42)" />
+          <text id="score-ring-text" x="42" y="47" text-anchor="middle" font-size="14" font-weight="800" fill="#03154b">0%</text>
+        </svg>
+
+        <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 28px;">
+          <span id="count-correct" class="card" style="padding: 8px 16px; border-radius: 99px; font-size: 13px; font-weight: 700;"></span>
+          <span id="count-wrong" class="card" style="padding: 8px 16px; border-radius: 99px; font-size: 13px; font-weight: 700;"></span>
+          <span id="count-skipped" class="card" style="padding: 8px 16px; border-radius: 99px; font-size: 13px; font-weight: 700;"></span>
+          <span id="time-taken" class="card" style="padding: 8px 16px; border-radius: 99px; font-size: 13px; font-weight: 700;"></span>
+        </div>
+
+        <a id="review-link" href="#" class="btn btn-navy" style="margin-bottom: 14px;">Review Answers</a>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+          <a id="again-link" href="/student/subjects.html" class="btn btn-blue">Practice Again</a>
+          <a href="/student/" class="btn btn-outline">Back to Dashboard</a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>buildSidebar("student", "history");</script>
+  <script src="/js/student/student.js"></script>
+  <script src="/js/student/result.js"></script>
+</body>
+</html>

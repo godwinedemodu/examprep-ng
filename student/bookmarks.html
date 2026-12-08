@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bookmarks - ExamPrep NG</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="/Asset/examprep-logo.png" />
+  <script src="/js/common.js"></script>
+  <script>requireRole("student");</script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-area">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 12px; flex-wrap: wrap;">
+        <h1 style="font-size: 24px;">My Bookmarks</h1>
+        <span id="bookmark-count" class="badge"></span>
+      </div>
+      <p class="page-sub">Questions you saved to look at again.</p>
+      <div id="page-alert" class="alert"></div>
+
+      <div id="subject-pills" class="pill-row"></div>
+      <section id="bookmark-list" style="display: flex; flex-direction: column; gap: 16px; max-width: 820px;"></section>
+
+      <div style="display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 20px;">
+        <button type="button" id="prev-page" class="btn btn-outline btn-small">← Previous</button>
+        <span id="page-text" class="muted"></span>
+        <button type="button" id="next-page" class="btn btn-outline btn-small">Next →</button>
+      </div>
+    </main>
+  </div>
+  <script>buildSidebar("student", "bookmarks");</script>
+  <script src="/js/student/student.js"></script>
+  <script src="/js/student/bookmarks.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>History - ExamPrep NG</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="/Asset/examprep-logo.png" />
+  <script src="/js/common.js"></script>
+  <script>requireRole("student");</script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-area">
+      <p class="page-crumb">Home / History</p>
+      <h1 class="page-title">Your History</h1>
+      <p class="page-sub">Every practice and mock you've taken.</p>
+      <div id="page-alert" class="alert"></div>
+
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px;">
+        <select id="mode-filter" class="field" style="width: auto; margin: 0;">
+          <option value="">Practice and mocks</option>
+          <option value="practice">Practice only</option>
+          <option value="cbt">Mocks only</option>
+        </select>
+        <select id="subject-filter" class="field" style="width: auto; margin: 0;">
+          <option value="">All subjects</option>
+        </select>
+      </div>
+
+      <div class="card table-head table-row" style="grid-template-columns: 1.2fr 1.4fr 1fr 1fr 1fr;">
+        <span>Date</span><span>Subject</span><span>Type</span><span>Score</span><span></span>
+      </div>
+      <section id="history-list" class="row-list" style="margin-top: 10px;"></section>
+
+      <div style="display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 20px;">
+        <button type="button" id="prev-page" class="btn btn-outline btn-small">← Previous</button>
+        <span id="page-text" class="muted"></span>
+        <button type="button" id="next-page" class="btn btn-outline btn-small">Next →</button>
+      </div>
+    </main>
+  </div>
+  <script>buildSidebar("student", "history");</script>
+  <script src="/js/student/student.js"></script>
+  <script src="/js/student/history.js"></script>
+</body>
+</html>

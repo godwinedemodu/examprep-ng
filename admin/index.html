@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - ExamPrep NG</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="/Asset/examprep-logo.png" />
+  <script src="/js/common.js"></script>
+  <script>requireRole("admin");</script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-area">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 12px; flex-wrap: wrap;">
+        <h1 id="welcome" style="font-size: 26px;">Admin Dashboard</h1>
+        <div id="period-pills" class="pill-row" style="margin: 0;">
+          <button type="button" class="pill active" data-days="7">7 days</button>
+          <button type="button" class="pill" data-days="30">30 days</button>
+          <button type="button" class="pill" data-days="90">90 days</button>
+        </div>
+      </div>
+      <p id="period-text" class="page-sub"></p>
+      <div id="page-alert" class="alert"></div>
+
+      <h2 style="font-size: 15px; color: #0066eb; margin-bottom: 12px;">Users</h2>
+      <section class="grid-4" style="margin-bottom: 24px;">
+        <article class="card" style="text-align: center;">
+          <div style="font-size: 24px; margin-bottom: 6px;">👥</div>
+          <p id="stat-students" style="font-size: 26px; font-weight: 800;">-</p>
+          <p style="font-size: 13px; color: #475569; font-weight: 600;">Students</p>
+        </article>
+        <article class="card" style="text-align: center;">
+          <div style="font-size: 24px; margin-bottom: 6px;">🏫</div>
+          <p id="stat-teachers" style="font-size: 26px; font-weight: 800;">-</p>
+          <p style="font-size: 13px; color: #475569; font-weight: 600;">Teachers</p>
+        </article>
+        <article class="card" style="text-align: center;">
+          <div style="font-size: 24px; margin-bottom: 6px;">🛡️</div>
+          <p id="stat-admins" style="font-size: 26px; font-weight: 800;">-</p>
+          <p style="font-size: 13px; color: #475569; font-weight: 600;">Admins</p>
+        </article>
+        <article class="card" style="text-align: center;">
+          <div style="font-size: 24px; margin-bottom: 6px;">✨</div>
+          <p id="stat-new" style="font-size: 26px; font-weight: 800;">-</p>
+          <p style="font-size: 13px; color: #475569; font-weight: 600;">New in this period</p>
+        </article>
+      </section>
+
+      <h2 style="font-size: 15px; color: #0066eb; margin-bottom: 12px;">Activity in this period</h2>
+      <section class="grid-4" style="margin-bottom: 24px;">
+        <article class="card" style="text-align: center;">
+          <div style="font-size: 24px; margin-bottom: 6px;">🎓</div>
+          <p id="act-students" style="font-size: 26px; font-weight: 800;">-</p>
+          <p style="font-size: 13px; color: #475569; font-weight: 600;">Active students</p>
+        </article>
+        <article class="card" style="text-align: center;">
+          <div style="font-size: 24px; margin-bottom: 6px;">📝</div>
+          <p id="act-practice" style="font-size: 26px; font-weight: 800;">-</p>
+          <p style="font-size: 13px; color: #475569; font-weight: 600;">Practices finished</p>
+        </article>
+        <article class="card" style="text-align: center;">
+          <div style="font-size: 24px; margin-bottom: 6px;">⏱</div>
+          <p id="act-mocks" style="font-size: 26px; font-weight: 800;">-</p>
+          <p style="font-size: 13px; color: #475569; font-weight: 600;">Mocks finished</p>
+        </article>
+        <article class="card" style="text-align: center;">
+          <div style="font-size: 24px; margin-bottom: 6px;">✅</div>
+          <p id="act-answers" style="font-size: 26px; font-weight: 800;">-</p>
+          <p style="font-size: 13px; color: #475569; font-weight: 600;">Questions answered</p>
+        </article>
+      </section>
+
+      <section class="grid-3" style="align-items: start;">
+        <article class="card" style="background: #03154b; color: #fff; border: none;">
+          <p style="font-size: 14px; opacity: 0.9;">Practices per active student</p>
+          <p id="north-star" style="font-size: 36px; font-weight: 800; margin: 10px 0;">-</p>
+          <p style="font-size: 13px; opacity: 0.8;">Our main number. Higher means students keep coming back to practise.</p>
+          <div style="display: flex; gap: 24px; margin-top: 18px;">
+            <div><p id="act-classes" style="font-size: 22px; font-weight: 800;">-</p><p style="font-size: 12px; opacity: 0.8;">Active classes</p></div>
+            <div><p id="act-assignments" style="font-size: 22px; font-weight: 800;">-</p><p style="font-size: 12px; opacity: 0.8;">New assignments</p></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2 style="font-size: 17px; margin-bottom: 14px;">Question Bank</h2>
+          <div id="question-bars" style="display: flex; flex-direction: column; gap: 14px;"></div>
+        </article>
+
+        <article class="card">
+          <h2 style="font-size: 17px; margin-bottom: 14px;">Needs attention</h2>
+          <div id="attention-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script>buildSidebar("admin", "dashboard");</script>
+  <script src="/js/admin/admin.js"></script>
+  <script src="/js/admin/dashboard.js"></script>
+</body>
+</html>

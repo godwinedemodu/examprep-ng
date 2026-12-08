@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invite Admin - ExamPrep NG</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="/Asset/examprep-logo.png" />
+  <script src="/js/common.js"></script>
+  <script>requireRole("admin");</script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-area">
+      <p class="page-crumb">Admin / Invite</p>
+      <h1 class="page-title">Invite an admin</h1>
+      <p class="page-sub">They get an email with a link to set up their admin account.</p>
+      <div id="page-alert" class="alert"></div>
+
+      <form id="invite-form" class="card" style="max-width: 560px;">
+        <label class="field-label" for="invite-email">Email address</label>
+        <input type="email" id="invite-email" name="email" class="field" placeholder="name@example.com" required />
+        <p class="muted" style="margin-bottom: 16px;">Only invite people you trust. Admins can change users, approve teachers and edit questions.</p>
+        <button type="submit" class="btn btn-blue">Send Invite</button>
+      </form>
+    </main>
+  </div>
+  <script>buildSidebar("admin", "invite");</script>
+  <script src="/js/admin/admin.js"></script>
+  <script src="/js/admin/invite.js"></script>
+</body>
+</html>
