@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class - ExamPrep NG</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="/Asset/examprep-logo.png" />
+  <script src="/js/common.js"></script>
+  <script>requireRole("teacher");</script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-area">
+      <a href="/teacher/classes.html" style="text-decoration: none; font-size: 22px; color: #03154b; display: inline-block; margin-bottom: 12px;">←</a>
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 20px;">
+        <div>
+          <h1 id="class-name" class="page-title">Class</h1>
+          <p id="class-subject" class="muted"></p>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <a id="results-link" href="#" class="btn btn-outline btn-small">Results</a>
+          <a id="assign-link" href="#" class="btn btn-blue btn-small">Set Assignment +</a>
+        </div>
+      </div>
+      <div id="page-alert" class="alert"></div>
+
+      <article class="card" style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: #eff6ff; border-color: #bfdbfe; margin-bottom: 24px;">
+        <span class="muted">Join code</span>
+        <strong id="join-code" style="font-size: 22px; letter-spacing: 3px;"></strong>
+        <button type="button" id="copy-btn" class="link-btn">Copy</button>
+        <span class="muted">Students type this on their Classes page.</span>
+      </article>
+
+      <section class="grid-2" style="align-items: start;">
+        <div>
+          <h2 style="font-size: 17px; margin-bottom: 12px;">Assignments</h2>
+          <div id="assignment-list" class="row-list"></div>
+        </div>
+
+        <article class="card">
+          <h2 style="font-size: 17px; margin-bottom: 8px;">Students (<span id="student-total">0</span>)</h2>
+          <div id="student-list"></div>
+          <div id="student-pager" style="display: none; justify-content: center; align-items: center; gap: 12px; margin-top: 14px;">
+            <button type="button" id="student-prev" class="btn btn-outline btn-small">←</button>
+            <span id="student-page-text" class="muted"></span>
+            <button type="button" id="student-next" class="btn btn-outline btn-small">→</button>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script>buildSidebar("teacher", "classes");</script>
+  <script src="/js/teacher/teacher.js"></script>
+  <script src="/js/teacher/class.js"></script>
+</body>
+</html>

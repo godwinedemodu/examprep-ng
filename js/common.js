@@ -161,6 +161,8 @@ const SIDEBAR_LINKS = {
   ],
   teacher: [
     { key: "dashboard", label: "Dashboard", href: "/teacher/" },
+    { key: "classes", label: "Classes", href: "/teacher/classes.html" },
+    { key: "assign", label: "Set Assignment", href: "/teacher/assign.html" },
     { key: "results", label: "Results", href: "/teacher/submissions.html" }
   ],
   admin: [
