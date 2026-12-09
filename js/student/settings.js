@@ -31,7 +31,7 @@ function showUsage(usage) {
 
   const mocks = usage.mocks.limit === null
     ? usage.mocks.started + " started"
-    : usage.mocks.started + " of " + usage.mocks.limit;
+    : usage.mocks.limit - usage.mocks.remaining + " of " + usage.mocks.limit + " subjects";
   list.innerHTML += `
     <div style="display: flex; justify-content: space-between; gap: 10px; font-size: 14px; border-top: 1px solid #e2e8f0; padding-top: 10px;">
       <span>Mock exams</span><strong>${mocks}</strong>
