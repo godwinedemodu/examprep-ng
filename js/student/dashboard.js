@@ -48,7 +48,7 @@ function showStats(finished, usage, user) {
     document.getElementById("mocks-note").textContent = "Pro plan";
   } else {
     document.getElementById("mocks-left").textContent = mocks.remaining + " left";
-    document.getElementById("mocks-note").textContent = "Free plan: " + mocks.limit + " mock a day";
+    document.getElementById("mocks-note").textContent = "Free plan: 1 mock a day in each subject";
   }
 
   document.getElementById("plan-line").textContent =
@@ -132,6 +132,11 @@ function showNextStep(mastery, finished) {
   }
 }
 
+function mockText(mock) {
+  if (mock.limit === null) return mock.started ? "Mocks today: " + mock.started : "No mock yet today";
+  return mock.remaining === 0 ? "Mock done today" : "Mock available today";
+}
+
 function showUsage(usage) {
   const list = document.getElementById("usage-list");
   list.innerHTML = "";
@@ -147,6 +152,7 @@ function showUsage(usage) {
           <span>${unlimited ? p.answered + " answered" : p.answered + "/" + p.limit}</span>
         </div>
         <div class="bar"><div style="width: ${width}%; background: ${colour};"></div></div>
+        <p class="muted" style="font-size: 12px; margin-top: 6px;">${mockText(p.mock)}</p>
       </div>`;
   });
 

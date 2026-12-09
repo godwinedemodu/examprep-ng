@@ -106,15 +106,14 @@ function clearLogin() {
   localStorage.removeItem("examprep_last_active");
 }
 
-// reason "idle" tells the login page why you were logged out
-async function logout(reason) {
+async function logout() {
   try {
     await apiRequest("/auth/logout", "POST");
   } catch (e) {
     // log out here anyway
   }
   clearLogin();
-  window.location.href = reason === "idle" ? "/login.html?reason=idle" : "/login.html";
+  window.location.href = "/login.html";
 }
 
 async function confirmLogout() {
@@ -324,7 +323,7 @@ function checkIdle() {
   const idleFor = Date.now() - lastActive();
   if (idleFor >= IDLE_LIMIT + IDLE_COUNTDOWN) {
     clearInterval(idleTimer);
-    logout("idle");
+    logout();
   } else if (idleFor >= IDLE_LIMIT) {
     if (!idleBox && document.body) showIdleBox();
     if (idleBox) {
