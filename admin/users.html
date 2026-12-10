@@ -15,7 +15,7 @@
 
     <main class="main-area">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 12px; flex-wrap: wrap;">
-        <h1 style="font-size: 24px;">Manage users <span id="user-total" class="badge"></span></h1>
+        <h1 style="font-size: 24px;">Manage users <span id="user-total" data-skeleton class="badge"></span></h1>
         <a href="/admin/invite.html" class="btn btn-blue" style="width: auto; padding: 12px 24px;">+ Invite Admin</a>
       </div>
       <div id="page-alert" class="alert"></div>
@@ -36,7 +36,7 @@
       <div class="card table-head table-row" style="grid-template-columns: 1.3fr 1.8fr 0.8fr 0.7fr 0.9fr 1.6fr;">
         <span>Name</span><span>Email</span><span>Role</span><span>Plan</span><span>Status</span><span>Action</span>
       </div>
-      <section id="user-list" class="row-list" style="margin-top: 10px;"></section>
+      <section id="user-list" data-skeleton="rows" class="row-list" style="margin-top: 10px;"></section>
 
       <div style="display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 20px;">
         <button type="button" id="prev-page" class="btn btn-outline btn-small">← Previous</button>

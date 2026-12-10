@@ -16,7 +16,7 @@
     <main class="main-area">
       <p class="page-crumb">Home / Dashboard</p>
       <h1 id="hello" class="page-title">Hello 👋</h1>
-      <p id="plan-line" class="page-sub">Loading your progress...</p>
+      <p id="plan-line" data-skeleton class="page-sub">Loading your progress...</p>
       <div id="page-alert" class="alert"></div>
 
       <div id="unfinished" class="card" style="display: none; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; background: #fef9c3; border-color: #fde68a; margin-bottom: 24px;"></div>
@@ -24,7 +24,7 @@
       <section class="grid-4" style="margin-bottom: 24px;">
         <article class="card" style="background: #03154b; color: #fff; border: none;">
           <p style="font-size: 14px; opacity: 0.9;">Average Score</p>
-          <p id="avg-score" style="font-size: 32px; font-weight: 800; margin: 10px 0;">0%</p>
+          <p id="avg-score" data-skeleton style="font-size: 32px; font-weight: 800; margin: 10px 0;">0%</p>
           <div style="height: 8px; background: #1e3a8a; border-radius: 99px; overflow: hidden;">
             <div id="avg-bar" style="width: 0%; height: 100%; background: #22c55e;"></div>
           </div>
@@ -32,20 +32,20 @@
 
         <article class="card">
           <p style="font-size: 14px; font-weight: 600;">Sessions Done</p>
-          <p id="sessions-done" style="font-size: 30px; font-weight: 800; margin: 8px 0;">0</p>
-          <p id="sessions-split" class="muted">0 practice, 0 mock</p>
+          <p id="sessions-done" data-skeleton style="font-size: 30px; font-weight: 800; margin: 8px 0;">0</p>
+          <p id="sessions-split" data-skeleton class="muted">0 practice, 0 mock</p>
         </article>
 
         <article class="card">
           <p style="font-size: 14px; font-weight: 600;">Day Streak</p>
-          <p id="day-streak" style="font-size: 30px; font-weight: 800; margin: 8px 0;">0</p>
-          <p id="streak-note" class="muted">Keep the momentum</p>
+          <p id="day-streak" data-skeleton style="font-size: 30px; font-weight: 800; margin: 8px 0;">0</p>
+          <p id="streak-note" data-skeleton class="muted">Keep the momentum</p>
         </article>
 
         <article class="card">
           <p style="font-size: 14px; font-weight: 600;">Mocks Today</p>
-          <p id="mocks-left" style="font-size: 30px; font-weight: 800; margin: 8px 0;">-</p>
-          <p id="mocks-note" class="muted"></p>
+          <p id="mocks-left" data-skeleton style="font-size: 30px; font-weight: 800; margin: 8px 0;">-</p>
+          <p id="mocks-note" data-skeleton class="muted"></p>
         </article>
       </section>
 
@@ -57,15 +57,15 @@
                 <h2 style="font-size: 17px;">Recent Scores</h2>
                 <p class="muted">Your last 7 practices and mocks</p>
               </div>
-              <span id="latest-score" style="color: #0066eb; font-weight: 700; font-size: 14px;"></span>
+              <span id="latest-score" data-skeleton style="color: #0066eb; font-weight: 700; font-size: 14px;"></span>
             </div>
-            <div id="trend"></div>
+            <div id="trend" data-skeleton="block"></div>
           </article>
 
           <article class="card" style="background: #eff6ff; border-color: #bfdbfe;">
             <p style="font-size: 12px; color: #0066eb; font-weight: 700;">Your next step</p>
-            <h3 id="next-title" style="font-size: 18px; margin: 4px 0;">...</h3>
-            <p id="next-text" style="font-size: 14px; color: #334155; margin-bottom: 14px;"></p>
+            <h3 id="next-title" data-skeleton style="font-size: 18px; margin: 4px 0;">...</h3>
+            <p id="next-text" data-skeleton style="font-size: 14px; color: #334155; margin-bottom: 14px;"></p>
             <a id="next-link" href="/student/subjects.html" class="btn btn-blue" style="width: auto; padding: 10px 22px; border-radius: 10px;">Practise →</a>
           </article>
         </div>
@@ -73,8 +73,8 @@
         <article class="card">
           <h2 style="font-size: 17px; margin-bottom: 4px;">Today's Practice</h2>
           <p class="muted" style="margin-bottom: 18px;">Questions answered and mocks taken today in each subject</p>
-          <div id="usage-list" style="display: flex; flex-direction: column; gap: 16px;"></div>
-          <p id="usage-note" class="muted" style="margin-top: 18px;"></p>
+          <div id="usage-list" data-skeleton="rows" style="display: flex; flex-direction: column; gap: 16px;"></div>
+          <p id="usage-note" data-skeleton class="muted" style="margin-top: 18px;"></p>
         </article>
       </section>
     </main>

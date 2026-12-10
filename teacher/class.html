@@ -18,7 +18,7 @@
       <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 20px;">
         <div>
           <h1 id="class-name" class="page-title">Class</h1>
-          <p id="class-subject" class="muted"></p>
+          <p id="class-subject" data-skeleton class="muted"></p>
         </div>
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
           <a id="results-link" href="#" class="btn btn-outline btn-small">Results</a>
@@ -29,7 +29,7 @@
 
       <article class="card" style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: #eff6ff; border-color: #bfdbfe; margin-bottom: 24px;">
         <span class="muted">Join code</span>
-        <strong id="join-code" style="font-size: 22px; letter-spacing: 3px;"></strong>
+        <strong id="join-code" data-skeleton style="font-size: 22px; letter-spacing: 3px;"></strong>
         <button type="button" id="copy-btn" class="link-btn">Copy</button>
         <span class="muted">Students type this on their Classes page.</span>
       </article>
@@ -37,12 +37,12 @@
       <section class="grid-2" style="align-items: start;">
         <div>
           <h2 style="font-size: 17px; margin-bottom: 12px;">Assignments</h2>
-          <div id="assignment-list" class="row-list"></div>
+          <div id="assignment-list" data-skeleton="rows" class="row-list"></div>
         </div>
 
         <article class="card">
-          <h2 style="font-size: 17px; margin-bottom: 8px;">Students (<span id="student-total">0</span>)</h2>
-          <div id="student-list"></div>
+          <h2 style="font-size: 17px; margin-bottom: 8px;">Students (<span id="student-total" data-skeleton>0</span>)</h2>
+          <div id="student-list" data-skeleton="rows"></div>
           <div id="student-pager" style="display: none; justify-content: center; align-items: center; gap: 12px; margin-top: 14px;">
             <button type="button" id="student-prev" class="btn btn-outline btn-small">←</button>
             <span id="student-page-text" class="muted"></span>

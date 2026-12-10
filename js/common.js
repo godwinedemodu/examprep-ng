@@ -9,8 +9,19 @@ const HOME_PAGES = {
   admin: "/admin/"
 };
 
-// Calls the API and throws an error if it fails
+// Calls the API and throws an error if it fails.
+// GET requests are counted so loading placeholders know when the page has its data.
 async function apiRequest(endpoint, method = "GET", body = null) {
+  const counted = method === "GET";
+  if (counted) startedLoad();
+  try {
+    return await sendRequest(endpoint, method, body);
+  } finally {
+    if (counted) finishedLoad();
+  }
+}
+
+async function sendRequest(endpoint, method, body) {
   const token = localStorage.getItem("examprep_token");
   const headers = {};
 
@@ -418,4 +429,81 @@ function setLoading(button, isLoading, loadingText) {
 
 function getQueryParam(name) {
   return new URLSearchParams(window.location.search).get(name);
+}
+
+// ---------- Loading placeholders ----------
+// Put data-skeleton on a spot the page fills from the server and it shows as a grey
+// block until then. data-skeleton="rows" shows a few bars for a list (data-rows sets
+// how many) and data-skeleton="block" one tall block for a chart. A spot clears as soon
+// as the page writes into it, and every spot clears once the first requests finish,
+// so a failed request can never leave one stuck.
+let pendingLoads = 0;
+let loadsStarted = 0;
+let skeletonsDone = false;
+
+function startedLoad() {
+  pendingLoads++;
+  loadsStarted++;
+}
+
+function finishedLoad() {
+  pendingLoads--;
+  // wait a moment, since a page often starts its next request right after one finishes
+  setTimeout(function () {
+    if (pendingLoads === 0) clearSkeletons();
+  }, 300);
+}
+
+function clearSkeleton(el) {
+  el.removeAttribute("data-skeleton");
+  el.querySelectorAll(":scope > .sk-bar").forEach(function (bar) { bar.remove(); });
+}
+
+function clearSkeletons() {
+  if (skeletonsDone) return;
+  skeletonsDone = true;
+  document.querySelectorAll("[data-skeleton]").forEach(clearSkeleton);
+}
+
+function startSkeletons() {
+  const marks = document.querySelectorAll("[data-skeleton]");
+  marks.forEach(function (el) {
+    // a block sits left by default, so keep it centred where its text would be
+    if (!el.getAttribute("data-skeleton") && getComputedStyle(el).textAlign === "center") {
+      el.style.marginInline = "auto";
+    }
+    if (el.getAttribute("data-skeleton") === "rows" && !el.querySelector(".sk-bar")) {
+      const count = Number(el.dataset.rows) || 3;
+      for (let i = 0; i < count; i++) {
+        const bar = document.createElement("div");
+        bar.className = "sk-bar";
+        el.appendChild(bar);
+      }
+    }
+    // the page wrote real content here, so show it straight away
+    const watcher = new MutationObserver(function (changes) {
+      const real = changes.some(function (change) {
+        return [...change.addedNodes].some(function (node) {
+          return !(node.classList && node.classList.contains("sk-bar"));
+        }) || change.type === "characterData";
+      });
+      if (real && !/^\s*loading/i.test(el.textContent)) {
+        clearSkeleton(el);
+        watcher.disconnect();
+      }
+    });
+    watcher.observe(el, { childList: true, characterData: true, subtree: true });
+  });
+
+  // pages that never ask the server, and a last resort for very slow ones
+  setTimeout(function () {
+    if (loadsStarted === 0) clearSkeletons();
+  }, 1500);
+  setTimeout(clearSkeletons, 30000);
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", startSkeletons);
+} else {
+  startSkeletons();
 }

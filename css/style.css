@@ -561,3 +561,61 @@ body.focus-on .sidebar { display: none; }
   .nav-link { padding: 8px 14px; font-size: 14px; border-radius: 99px; white-space: nowrap; }
   .main-area { padding: 20px 16px; }
 }
+/* ---------- Loading placeholders (see common.js) ---------- */
+@keyframes sk-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+[data-skeleton] {
+  animation: sk-pulse 1.5s ease-in-out infinite;
+  pointer-events: none;
+  user-select: none;
+}
+
+[data-skeleton]:not([data-skeleton="rows"]):not([data-skeleton="block"]) {
+  color: transparent !important;
+  background: rgba(130, 150, 190, 0.22) !important;
+  border-radius: 8px;
+  min-width: 4em;
+  min-height: 1em;
+  width: fit-content;
+  max-width: 100%;
+}
+
+span[data-skeleton],
+strong[data-skeleton] {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+[data-skeleton]:not([data-skeleton="rows"]) * {
+  visibility: hidden;
+}
+
+[data-skeleton="block"] {
+  background: rgba(130, 150, 190, 0.22) !important;
+  border-radius: 12px;
+  min-height: 140px;
+}
+
+[data-skeleton="rows"] > :not(.sk-bar) {
+  display: none !important;
+}
+
+.sk-bar {
+  height: 56px;
+  border-radius: 12px;
+  background: rgba(130, 150, 190, 0.22);
+  margin-bottom: 12px;
+}
+
+.sk-bar:nth-child(even) {
+  width: 88%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-skeleton] {
+    animation: none;
+  }
+}
