@@ -83,4 +83,5 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   loadAnalytics();
+  maybeStartTour("admin");
 });

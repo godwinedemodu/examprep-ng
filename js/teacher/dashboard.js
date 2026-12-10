@@ -56,6 +56,8 @@ document.addEventListener("DOMContentLoaded", async function () {
       return;
     }
     document.getElementById("teacher-home").style.display = "block";
+    // the tour waits until the teacher is approved, before that there's nothing to show
+    maybeStartTour("teacher");
 
     const classRes = await apiRequest("/classes");
     const classes = classRes.data;
