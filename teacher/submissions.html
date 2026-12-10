@@ -21,16 +21,16 @@
           <button type="button" id="csv-btn" class="btn btn-outline btn-small">⬇ Download CSV</button>
         </div>
       </div>
-      <p id="result-sub" class="page-sub"></p>
+      <p id="result-sub" data-skeleton class="page-sub"></p>
       <div id="page-alert" class="alert"></div>
 
       <div id="results-area">
         <article class="card" style="margin-bottom: 20px; background: #fef2f2; border-color: #fecaca;">
           <h2 style="font-size: 16px; margin-bottom: 10px;">Topics the class finds hard</h2>
-          <div id="weak-topics" style="display: flex; flex-direction: column; gap: 8px;"></div>
+          <div id="weak-topics" data-skeleton="rows" style="display: flex; flex-direction: column; gap: 8px;"></div>
         </article>
 
-        <section id="result-list" style="display: flex; flex-direction: column; gap: 18px;"></section>
+        <section id="result-list" data-skeleton="rows" style="display: flex; flex-direction: column; gap: 18px;"></section>
 
       <div style="display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 20px;">
         <button type="button" id="prev-page" class="btn btn-outline btn-small">← Previous</button>

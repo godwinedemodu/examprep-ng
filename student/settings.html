@@ -24,10 +24,10 @@
           <article class="card">
             <h2 style="font-size: 17px; margin-bottom: 14px;">Profile</h2>
             <div style="display: grid; grid-template-columns: 130px 1fr; gap: 10px; font-size: 14px;">
-              <span class="muted">Name</span><strong id="set-name"></strong>
-              <span class="muted">Email</span><strong id="set-email"></strong>
-              <span class="muted">Member since</span><strong id="set-joined"></strong>
-              <span class="muted">Plan</span><span><span id="set-plan"></span> <a id="plan-link" href="#" class="link-btn" style="text-decoration: none; margin-left: 8px;"></a></span>
+              <span class="muted">Name</span><strong id="set-name" data-skeleton></strong>
+              <span class="muted">Email</span><strong id="set-email" data-skeleton></strong>
+              <span class="muted">Member since</span><strong id="set-joined" data-skeleton></strong>
+              <span class="muted">Plan</span><span><span id="set-plan" data-skeleton></span> <a id="plan-link" href="#" class="link-btn" style="text-decoration: none; margin-left: 8px;"></a></span>
             </div>
           </article>
 
@@ -37,8 +37,8 @@
               <a href="/student/onboarding.html" class="btn btn-outline btn-small">Change</a>
             </div>
             <div style="display: grid; grid-template-columns: 130px 1fr; gap: 10px; font-size: 14px;">
-              <span class="muted">Exam</span><strong id="set-exam"></strong>
-              <span class="muted">Subjects</span><strong id="set-subjects"></strong>
+              <span class="muted">Exam</span><strong id="set-exam" data-skeleton></strong>
+              <span class="muted">Subjects</span><strong id="set-subjects" data-skeleton></strong>
             </div>
           </article>
 
@@ -57,7 +57,7 @@
           <article class="card">
             <h2 style="font-size: 17px; margin-bottom: 4px;">Used today</h2>
             <p class="muted" style="margin-bottom: 14px;">Free limits reset every midnight</p>
-            <div id="usage-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
+            <div id="usage-list" data-skeleton="rows" style="display: flex; flex-direction: column; gap: 10px;"></div>
           </article>
 
           <button type="button" id="logout-btn" class="btn btn-outline" style="color: #dc2626; border-color: #fecaca;">Log out</button>

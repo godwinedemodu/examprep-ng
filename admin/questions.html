@@ -15,7 +15,7 @@
 
     <main class="main-area">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 12px; flex-wrap: wrap;">
-        <h1 style="font-size: 24px;">Question bank <span id="question-total" class="badge"></span></h1>
+        <h1 style="font-size: 24px;">Question bank <span id="question-total" data-skeleton class="badge"></span></h1>
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
           <a href="/admin/upload.html" class="btn btn-outline" style="width: auto; padding: 12px 22px;">Upload CSV</a>
           <a href="/admin/question.html" class="btn btn-blue" style="width: auto; padding: 12px 22px;">+ New Question</a>
@@ -42,7 +42,7 @@
       <div class="card table-head table-row" style="grid-template-columns: 2.6fr 1.1fr 0.9fr 0.7fr 0.7fr;">
         <span>Question</span><span>Subject</span><span>Status</span><span>Source</span><span></span>
       </div>
-      <section id="question-list" class="row-list" style="margin-top: 10px;"></section>
+      <section id="question-list" data-skeleton="rows" class="row-list" style="margin-top: 10px;"></section>
 
       <div style="display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 20px;">
         <button type="button" id="prev-page" class="btn btn-outline btn-small">← Previous</button>
