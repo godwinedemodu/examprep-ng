@@ -16,7 +16,7 @@
     <main class="main-area">
       <a id="back-link" href="/student/history.html" style="text-decoration: none; font-size: 22px; color: #03154b; display: inline-block; margin-bottom: 12px;">←</a>
       <h1 id="review-title" class="page-title">Review</h1>
-      <p id="review-sub" class="page-sub"></p>
+      <p id="review-sub" data-skeleton class="page-sub"></p>
       <div id="page-alert" class="alert"></div>
 
       <div class="pill-row">
@@ -27,7 +27,7 @@
         <button type="button" class="pill" data-filter="flagged">Flagged</button>
       </div>
 
-      <section id="review-list" style="display: flex; flex-direction: column; gap: 16px; max-width: 820px;"></section>
+      <section id="review-list" data-skeleton="rows" style="display: flex; flex-direction: column; gap: 16px; max-width: 820px;"></section>
     </main>
   </div>
   <script>buildSidebar("student", "history");</script>

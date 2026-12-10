@@ -22,22 +22,22 @@
       <section class="grid-4" style="margin-bottom: 28px;">
         <article class="card" style="text-align: center;">
           <div style="font-size: 32px; margin-bottom: 6px;">🏆</div>
-          <p id="stat-average" style="font-size: 24px; font-weight: 800;">0%</p>
+          <p id="stat-average" data-skeleton style="font-size: 24px; font-weight: 800;">0%</p>
           <p style="font-size: 13px; color: #475569;">Average Score</p>
         </article>
         <article class="card" style="text-align: center;">
           <div style="font-size: 32px; margin-bottom: 6px;">📝</div>
-          <p id="stat-sessions" style="font-size: 24px; font-weight: 800;">0</p>
+          <p id="stat-sessions" data-skeleton style="font-size: 24px; font-weight: 800;">0</p>
           <p style="font-size: 13px; color: #475569;">Sessions Finished</p>
         </article>
         <article class="card" style="text-align: center;">
           <div style="font-size: 32px; margin-bottom: 6px;">⭐</div>
-          <p id="stat-best" style="font-size: 24px; font-weight: 800;">0%</p>
+          <p id="stat-best" data-skeleton style="font-size: 24px; font-weight: 800;">0%</p>
           <p style="font-size: 13px; color: #475569;">Best Score</p>
         </article>
         <article class="card" style="text-align: center;">
           <div style="font-size: 32px; margin-bottom: 6px;">⏱</div>
-          <p id="stat-mocks" style="font-size: 24px; font-weight: 800;">-</p>
+          <p id="stat-mocks" data-skeleton style="font-size: 24px; font-weight: 800;">-</p>
           <p style="font-size: 13px; color: #475569;">Mock Average</p>
         </article>
       </section>
@@ -52,13 +52,13 @@
               <button type="button" class="pill" data-mode="cbt">Mocks</button>
             </div>
           </div>
-          <div id="trend"></div>
+          <div id="trend" data-skeleton="block"></div>
         </article>
 
         <article class="card">
           <h2 style="font-size: 17px; margin-bottom: 4px;">Topics to work on</h2>
           <p class="muted" style="margin-bottom: 16px;">Your weakest topics, lowest first</p>
-          <div id="weak-list" style="display: flex; flex-direction: column; gap: 14px;"></div>
+          <div id="weak-list" data-skeleton="rows" style="display: flex; flex-direction: column; gap: 14px;"></div>
         </article>
       </section>
 
@@ -66,12 +66,12 @@
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px;">
           <div>
             <h2 style="font-size: 17px; margin-bottom: 4px;">Topic Mastery</h2>
-            <p id="topic-summary" class="muted"></p>
+            <p id="topic-summary" data-skeleton class="muted"></p>
           </div>
           <a id="weak-practice-link" href="#" class="btn btn-blue btn-small" style="display: none;">Practise weak topics</a>
         </div>
-        <div id="subject-pills" class="pill-row"></div>
-        <div id="topic-list" style="display: flex; flex-direction: column; gap: 16px;"></div>
+        <div id="subject-pills" data-skeleton class="pill-row"></div>
+        <div id="topic-list" data-skeleton="rows" style="display: flex; flex-direction: column; gap: 16px;"></div>
       </article>
     </main>
   </div>
