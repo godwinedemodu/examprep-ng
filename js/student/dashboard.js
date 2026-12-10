@@ -186,6 +186,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     showTrend(finished);
     showNextStep(mastery, finished);
     showUsage(usage);
+    maybeStartTour("student");
   } catch (err) {
     showPageError(err);
   }

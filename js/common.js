@@ -197,12 +197,21 @@ function buildSidebar(role, activeKey) {
   html += '<nav class="nav-list">';
   SIDEBAR_LINKS[role].forEach(function (link) {
     const active = link.key === activeKey ? " active" : "";
-    html += '<a href="' + link.href + '" class="nav-link' + active + '">' + link.label + "</a>";
+    html += '<a href="' + link.href + '" class="nav-link' + active + '" data-key="' + link.key + '">' + link.label + "</a>";
   });
+  html += '<a href="' + homeFor(role) + '?tour=1" class="nav-link" id="tour-link" data-key="tour">Take the tour</a>';
   html += '<a href="#" class="nav-link" id="logout-link">Logout</a>';
   html += "</nav>";
 
   sidebar.innerHTML = html;
+
+  // on the dashboard the tour plays right away, other pages go to the dashboard first
+  document.getElementById("tour-link").addEventListener("click", function (e) {
+    if (typeof startTour === "function") {
+      e.preventDefault();
+      startTour(role);
+    }
+  });
 
   document.getElementById("logout-link").addEventListener("click", function (e) {
     e.preventDefault();
