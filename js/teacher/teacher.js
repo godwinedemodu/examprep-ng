@@ -35,7 +35,7 @@ function modeBadge(mode) {
 
 function copyCode(code, button) {
   navigator.clipboard.writeText(code).then(function () {
-    button.textContent = "Copied ✓";
+    button.innerHTML = "Copied " + icon("checkmark");
     setTimeout(function () { button.textContent = "Copy"; }, 1500);
   }).catch(function () {
     prompt("Copy this join code:", code);

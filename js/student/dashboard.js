@@ -67,7 +67,7 @@ function showUnfinished(history) {
       <strong>You have an unfinished ${type} in ${escapeHtml(open.subject.name)}</strong>
       <p class="muted">Started ${formatDateTime(open.started_at)}</p>
     </div>
-    <a href="/student/${page}.html?session=${open._id}" class="btn btn-blue btn-small">Continue →</a>`;
+    <a href="/student/${page}.html?session=${open._id}" class="btn btn-blue btn-small">Continue ${icon("arrow-forward")}</a>`;
   box.style.display = "flex";
 }
 
@@ -117,17 +117,17 @@ function showNextStep(mastery, finished) {
     title.textContent = "Give " + weak.topic.name + " a boost";
     text.textContent = "Your " + weak.subject.name + " score in this topic is " +
       Math.round(weak.weighted_accuracy) + "%. A little practice can help.";
-    link.textContent = "Practise " + weak.topic.name + " →";
+    link.innerHTML = "Practise " + escapeHtml(weak.topic.name) + " " + icon("arrow-forward");
     link.href = "/student/practice.html?subject_id=" + weak.subject._id + "&topic_id=" + weak.topic._id;
   } else if (!finished.length) {
     title.textContent = "Start your first practice";
     text.textContent = "Pick a subject and answer a few questions. You'll see the answer after each one.";
-    link.textContent = "Choose a subject →";
+    link.innerHTML = "Choose a subject " + icon("arrow-forward");
     link.href = "/student/subjects.html";
   } else {
     title.textContent = "Try a timed mock";
     text.textContent = "No weak topics right now. A mock shows how ready you are under exam time.";
-    link.textContent = "Start a mock →";
+    link.innerHTML = "Start a mock " + icon("arrow-forward");
     link.href = "/student/cbt-exam.html";
   }
 }
@@ -169,7 +169,7 @@ document.addEventListener("DOMContentLoaded", async function () {
   try {
     const user = await loadStudent();
     if (!user) return;
-    document.getElementById("hello").textContent = "Hello, " + firstName(user) + " 👋";
+    document.getElementById("hello").textContent = "Hello, " + firstName(user);
 
     const results = await Promise.all([
       apiRequest("/sessions/history?limit=50"),

@@ -46,12 +46,12 @@ function showQuestions() {
       ${optionsHtml(q)}
       <p style="font-size: 14px; font-weight: 600; margin: 14px 0 10px;">${escapeHtml(yourAnswer)}</p>
       <div class="explain-box">
-        <strong style="color: #0066eb;">💡 Why?</strong>
+        <strong style="color: #0066eb;">${icon("bulb-outline")} Why?</strong>
         <p style="white-space: pre-line;">${why}</p>
       </div>
       <div style="display: flex; gap: 16px; margin-top: 12px;">
-        <button type="button" class="link-btn bookmark-btn">🔖 Bookmark</button>
-        <button type="button" class="link-btn report-open">⚑ Report a problem</button>
+        <button type="button" class="link-btn bookmark-btn">${icon("bookmark-outline")} Bookmark</button>
+        <button type="button" class="link-btn report-open">${icon("flag-outline")} Report a problem</button>
       </div>
       ${reportFormHtml()}`;
 

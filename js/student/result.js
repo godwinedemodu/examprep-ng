@@ -24,7 +24,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     const session = results[1].data.session;
     const pct = Math.round(result.percentage);
 
-    document.getElementById("result-icon").textContent = pct >= 50 ? "🏆" : "💪";
+    document.getElementById("result-icon").innerHTML = icon(pct >= 50 ? "trophy-outline" : "trending-up-outline", "icon-xl");
     document.getElementById("result-title").textContent =
       (result.mode === "cbt" ? "Mock" : "Practice") + " Completed!";
     document.getElementById("result-subject").textContent = subjectName(session.subject) +

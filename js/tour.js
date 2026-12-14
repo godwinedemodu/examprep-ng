@@ -5,7 +5,7 @@
 // link is the sidebar link to point at. Steps without a link show in the middle of the page.
 const TOUR_STEPS = {
   student: [
-    { title: "Welcome to ExamPrep NG 👋", text: "Here's a quick look around so you know where everything is. It takes less than a minute." },
+    { title: "Welcome to ExamPrep NG", text: "Here's a quick look around so you know where everything is. It takes less than a minute." },
     { link: "dashboard", title: "Your dashboard", text: "Your average score, your streak and how much you've practised today. The \"Your next step\" card tells you what to work on next." },
     { link: "practice", title: "Practice", text: "Pick a subject and answer questions at your own pace. You see if you got each one right straight away." },
     { link: "mock", title: "Mock Exam", text: "A timed CBT exam like the real one. When time runs out your answers are submitted for you. The free plan gets one mock a day in each subject." },
@@ -17,25 +17,25 @@ const TOUR_STEPS = {
     { link: "focus", title: "Focus Mode", text: "A study timer that keeps distractions away while you read or practise." },
     { link: "settings", title: "Settings", text: "Change your exam and subjects, and how the app works for you." },
     { link: "premium", title: "Go Premium", text: "The free plan has daily limits. Premium takes them away." },
-    { link: "tour", title: "You're all set 🎉", text: "Start with a practice, or follow your next step card. You can play this tour again from here any time." }
+    { link: "tour", title: "You're all set", text: "Start with a practice, or follow your next step card. You can play this tour again from here any time." }
   ],
   teacher: [
-    { title: "Welcome to ExamPrep NG 👋", text: "Here's a quick look at how to set work for your students. It takes less than a minute." },
+    { title: "Welcome to ExamPrep NG", text: "Here's a quick look at how to set work for your students. It takes less than a minute." },
     { link: "dashboard", title: "Your dashboard", text: "Your classes, students, assignments and average score, plus the deadlines coming up." },
     { link: "classes", title: "Classes", text: "Start here. Create a class, then give your students its join code so they can join it." },
     { link: "assign", title: "Set Assignment", text: "Pick a class, a subject and the questions, choose practice or a timed test, and set a deadline. Everyone in the class gets an email about it." },
     { link: "results", title: "Results", text: "See how each student did on every assignment, and download the results as a CSV file." },
-    { link: "tour", title: "You're all set 🎉", text: "Create your first class to get started. You can play this tour again from here any time." }
+    { link: "tour", title: "You're all set", text: "Create your first class to get started. You can play this tour again from here any time." }
   ],
   admin: [
-    { title: "Welcome, admin 👋", text: "Here's a quick look at the admin area. It takes less than a minute." },
+    { title: "Welcome, admin", text: "Here's a quick look at the admin area. It takes less than a minute." },
     { link: "dashboard", title: "Your dashboard", text: "Numbers for the whole app at a glance, plus anything that needs your attention." },
     { link: "questions", title: "Questions", text: "Add, edit and publish questions, or upload a lot at once with a CSV file." },
     { link: "reports", title: "Reports", text: "Questions students reported as wrong. A reported question is hidden from students until you close its reports." },
     { link: "users", title: "Users", text: "Find any user, turn an account off or on, and move students between the Free and Pro plans." },
     { link: "teachers", title: "Teachers", text: "Approve or reject teachers who signed up. They can't create classes until you approve them." },
     { link: "invite", title: "Invite Admin", text: "Send an email invite to add another admin. Only invite people you trust." },
-    { link: "tour", title: "You're all set 🎉", text: "You can play this tour again from here any time." }
+    { link: "tour", title: "You're all set", text: "You can play this tour again from here any time." }
   ]
 };
 
