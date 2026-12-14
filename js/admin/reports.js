@@ -12,7 +12,7 @@ function questionHtml(q) {
 
   const options = q.options.map(function (o) {
     const right = o.label === q.correct_option;
-    return `<li style="${right ? "color: #16a34a; font-weight: 700;" : ""}">${o.label}. ${escapeHtml(o.text)}${right ? " ✓ marked correct" : ""}</li>`;
+    return `<li style="${right ? "color: #16a34a; font-weight: 700;" : ""}">${o.label}. ${escapeHtml(o.text)}${right ? " " + icon("checkmark") + " marked correct" : ""}</li>`;
   }).join("");
 
   return `
@@ -21,7 +21,7 @@ function questionHtml(q) {
       <p style="font-weight: 600;">${escapeHtml(q.stem_text)}</p>
       <ul style="list-style: none; margin: 8px 0; display: flex; flex-direction: column; gap: 4px;">${options}</ul>
       <p class="muted">${q.explanation_text ? escapeHtml(q.explanation_text) : "No explanation yet."}</p>
-      <a href="/admin/question.html?id=${q._id}" class="link-btn" style="display: inline-block; margin-top: 8px;">Edit this question →</a>
+      <a href="/admin/question.html?id=${q._id}" class="link-btn" style="display: inline-block; margin-top: 8px;">Edit this question ${icon("arrow-forward")}</a>
     </div>`;
 }
 

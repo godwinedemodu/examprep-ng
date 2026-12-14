@@ -23,14 +23,14 @@ function tick() {
 function startTimer() {
   endTime = Date.now() + secondsLeft * 1000;
   timerId = setInterval(tick, 1000);
-  document.getElementById("start-focus-btn").textContent = "⏸ Pause";
+  document.getElementById("start-focus-btn").innerHTML = icon("pause") + " Pause";
   document.getElementById("focus-label").textContent = "Focus Time";
 }
 
 function stopTimer() {
   clearInterval(timerId);
   timerId = null;
-  document.getElementById("start-focus-btn").textContent = "▶ Start Focus";
+  document.getElementById("start-focus-btn").innerHTML = icon("play") + " Start Focus";
 }
 
 document.addEventListener("DOMContentLoaded", async function () {

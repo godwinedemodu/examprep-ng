@@ -28,15 +28,15 @@ function showAttention(d) {
 
   if (d.users.pending_teachers) {
     items.push(`<a href="/admin/teachers.html" class="card" style="display: flex; justify-content: space-between; text-decoration: none; color: inherit; padding: 14px 18px;">
-      <span>⏳ ${plural(d.users.pending_teachers, "teacher")} waiting for approval</span><strong style="color: #0066eb;">Review →</strong></a>`);
+      <span>${icon("hourglass-outline")} ${plural(d.users.pending_teachers, "teacher")} waiting for approval</span><strong style="color: #0066eb; white-space: nowrap;">Review ${icon("arrow-forward")}</strong></a>`);
   }
   if (d.content.open_reports) {
     items.push(`<a href="/admin/reports.html" class="card" style="display: flex; justify-content: space-between; text-decoration: none; color: inherit; padding: 14px 18px;">
-      <span>⚑ ${plural(d.content.open_reports, "open report")} from students</span><strong style="color: #0066eb;">Review →</strong></a>`);
+      <span>${icon("flag-outline")} ${plural(d.content.open_reports, "open report")} from students</span><strong style="color: #0066eb; white-space: nowrap;">Review ${icon("arrow-forward")}</strong></a>`);
   }
   if (d.content.questions_by_status.flagged) {
     items.push(`<a href="/admin/questions.html?status=flagged" class="card" style="display: flex; justify-content: space-between; text-decoration: none; color: inherit; padding: 14px 18px;">
-      <span>🚩 ${plural(d.content.questions_by_status.flagged, "flagged question")} hidden from students</span><strong style="color: #0066eb;">View →</strong></a>`);
+      <span>${icon("flag")} ${plural(d.content.questions_by_status.flagged, "flagged question")} hidden from students</span><strong style="color: #0066eb; white-space: nowrap;">View ${icon("arrow-forward")}</strong></a>`);
   }
 
   list.innerHTML = items.length ? items.join("") : '<p class="muted">Nothing needs your attention right now.</p>';
@@ -71,7 +71,7 @@ async function loadAnalytics() {
 
 document.addEventListener("DOMContentLoaded", function () {
   const user = getUser();
-  if (user) setText("welcome", "Welcome " + user.full_name.split(" ")[0] + " 👋");
+  if (user) setText("welcome", "Welcome " + user.full_name.split(" ")[0]);
 
   document.querySelectorAll("#period-pills .pill").forEach(function (pill) {
     pill.addEventListener("click", function () {

@@ -34,7 +34,7 @@ function showUpcoming(assignments) {
     list.innerHTML += `
       <article class="card" style="display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;">
         <div style="display: flex; align-items: center; gap: 14px;">
-          <span style="width: 36px; height: 36px; border-radius: 50%; background: #dbeafe; color: #0066eb; display: grid; place-items: center;">📝</span>
+          <span style="width: 36px; height: 36px; border-radius: 50%; background: #dbeafe; color: #0066eb; display: grid; place-items: center;">${icon("clipboard-outline")}</span>
           <div>
             <p style="font-weight: 700;">${escapeHtml(a.title)} ${modeBadge(a.mode)}</p>
             <p class="muted">${escapeHtml(a.className)} · Due ${formatDateTime(a.deadline)}</p>
@@ -49,7 +49,7 @@ document.addEventListener("DOMContentLoaded", async function () {
   try {
     const user = await loadTeacher();
     if (!user) return;
-    document.getElementById("welcome").textContent = "Welcome " + user.full_name + " 👋";
+    document.getElementById("welcome").textContent = "Welcome " + user.full_name;
 
     if (user.teacher_status !== "approved") {
       showWaiting(user);

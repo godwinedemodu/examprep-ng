@@ -18,16 +18,16 @@ function firstName(user) {
 }
 
 const SUBJECT_ICONS = {
-  english: "📖",
-  mathematics: "🧮",
-  physics: "⚛️",
-  chemistry: "🧪",
-  biology: "🌱",
-  economics: "📊"
+  english: "book-outline",
+  mathematics: "calculator-outline",
+  physics: "flash-outline",
+  chemistry: "flask-outline",
+  biology: "leaf-outline",
+  economics: "bar-chart-outline"
 };
 
 function subjectIcon(subject) {
-  return SUBJECT_ICONS[subject.code] || "📘";
+  return icon(SUBJECT_ICONS[subject.code] || "library-outline");
 }
 
 function subjectName(subjectId) {
@@ -86,7 +86,7 @@ function optionText(question, label) {
 async function toggleBookmark(questionId, button) {
   try {
     const res = await apiRequest("/questions/" + questionId + "/bookmark", "POST");
-    button.textContent = res.data.bookmarked ? "🔖 Bookmarked" : "🔖 Bookmark";
+    button.innerHTML = res.data.bookmarked ? icon("bookmark") + " Bookmarked" : icon("bookmark-outline") + " Bookmark";
   } catch (err) {
     showPageError(err);
   }
@@ -146,8 +146,8 @@ function browseCardHtml(q, topLine, bookmarkText) {
     ${optionsHtml(q)}
     <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px;">
       <button type="button" class="link-btn bookmark-btn">${bookmarkText}</button>
-      <button type="button" class="link-btn report-open">⚑ Report a problem</button>
-      ${q.topic ? `<a class="link-btn" style="text-decoration: none;" href="/student/practice.html?subject_id=${q.subject._id}&topic_id=${q.topic._id}">Practise this topic →</a>` : ""}
+      <button type="button" class="link-btn report-open">${icon("flag-outline")} Report a problem</button>
+      ${q.topic ? `<a class="link-btn" style="text-decoration: none;" href="/student/practice.html?subject_id=${q.subject._id}&topic_id=${q.topic._id}">Practise this topic ${icon("arrow-forward")}</a>` : ""}
     </div>
     ${reportFormHtml()}`;
 }

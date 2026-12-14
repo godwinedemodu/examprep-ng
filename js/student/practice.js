@@ -167,8 +167,8 @@ function showQuestion() {
     <h1 style="font-size: 20px; line-height: 1.5; margin-bottom: 24px;">${escapeHtml(q.stem_text)}</h1>
     ${optionsHtml(q)}
     <div style="display: flex; gap: 16px; margin-top: 16px;">
-      <button type="button" class="link-btn bookmark-btn">🔖 Bookmark</button>
-      <button type="button" class="link-btn report-open">⚑ Report a problem</button>
+      <button type="button" class="link-btn bookmark-btn">${icon("bookmark-outline")} Bookmark</button>
+      <button type="button" class="link-btn report-open">${icon("flag-outline")} Report a problem</button>
     </div>
     ${reportFormHtml()}`;
 
@@ -191,7 +191,7 @@ function showQuestion() {
   showFeedback(q);
 
   document.getElementById("prev-btn").disabled = current === 0;
-  document.getElementById("next-btn").textContent = current === total - 1 ? "Finish Practice" : "Next Question →";
+  document.getElementById("next-btn").innerHTML = current === total - 1 ? "Finish Practice" : "Next Question " + icon("arrow-forward");
 }
 
 function showFeedback(q) {
@@ -212,12 +212,12 @@ function showFeedback(q) {
 
   panel.innerHTML = `
     <h2 style="color: ${q.is_correct ? "#16a34a" : "#dc2626"}; font-size: 20px; margin-bottom: 8px;">
-      ${q.is_correct ? "✔ Correct!" : "✖ Incorrect!"}
+      ${q.is_correct ? icon("checkmark-circle-outline") + " Correct!" : icon("close-circle-outline") + " Incorrect!"}
     </h2>
     <p style="font-size: 15px; font-weight: 600; padding-bottom: 12px; border-bottom: 1px solid #cbd5e1; margin-bottom: 12px;">
       The correct answer is ${escapeHtml(optionText(q, q.correct_option))}.
     </p>
-    <p style="color: #0066eb; font-weight: 700; margin-bottom: 6px;">💡 Why?</p>
+    <p style="color: #0066eb; font-weight: 700; margin-bottom: 6px;">${icon("bulb-outline")} Why?</p>
     <p style="font-size: 14px; line-height: 1.6; white-space: pre-line;">${escapeHtml(q.explanation_text || "No explanation for this question yet.")}</p>`;
 }
 

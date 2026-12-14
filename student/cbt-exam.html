@@ -14,7 +14,7 @@
     <aside class="sidebar" id="sidebar"></aside>
 
     <main class="main-area">
-      <a href="/student/" style="text-decoration: none; font-size: 22px; color: #03154b; display: inline-block; margin-bottom: 12px;">←</a>
+      <a href="/student/" style="text-decoration: none; font-size: 22px; color: #03154b; display: inline-block; margin-bottom: 12px;"><svg class="icon" aria-hidden="true"><use href="/Asset/icons.svg#arrow-back"></use></svg></a>
       <h1 style="font-size: 22px; margin-bottom: 24px;">CBT Mock Exam</h1>
       <div id="page-alert" class="alert"></div>
 
@@ -26,18 +26,18 @@
           <select id="mock-subject" class="field" style="background: #fff;"></select>
 
           <ul style="list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 15px; font-weight: 600; margin: 10px 0 24px;">
-            <li id="mock-count">🕒 Total Questions: -</li>
-            <li id="mock-time">🕒 Duration: -</li>
-            <li id="mocks-left">🕒 Mocks left today: -</li>
+            <li id="mock-count"><svg class="icon" aria-hidden="true"><use href="/Asset/icons.svg#document-text-outline"></use></svg> Total Questions: -</li>
+            <li id="mock-time"><svg class="icon" aria-hidden="true"><use href="/Asset/icons.svg#time-outline"></use></svg> Duration: -</li>
+            <li id="mocks-left"><svg class="icon" aria-hidden="true"><use href="/Asset/icons.svg#timer-outline"></use></svg> Mocks left today: -</li>
           </ul>
           <p class="muted" style="margin-bottom: 20px;">The timer keeps running if you leave the page. When time runs out your answers are submitted for you. You'll see the answers after you submit.</p>
-          <button type="button" id="start-mock-btn" class="btn btn-blue" style="max-width: 240px;">Start Exam →</button>
+          <button type="button" id="start-mock-btn" class="btn btn-blue" style="max-width: 240px;">Start Exam <svg class="icon" aria-hidden="true"><use href="/Asset/icons.svg#arrow-forward"></use></svg></button>
         </article>
 
         <article id="resume-box" class="card" style="display: none; background: #fef9c3; border-color: #fde68a; padding: 36px 28px;">
           <h2 style="font-size: 20px; margin-bottom: 12px;">You have a mock running</h2>
           <p id="resume-text" style="margin-bottom: 20px;"></p>
-          <a id="resume-link" href="#" class="btn btn-blue" style="max-width: 240px;">Continue Mock →</a>
+          <a id="resume-link" href="#" class="btn btn-blue" style="max-width: 240px;">Continue Mock <svg class="icon" aria-hidden="true"><use href="/Asset/icons.svg#arrow-forward"></use></svg></a>
         </article>
 
         <div style="text-align: center;">

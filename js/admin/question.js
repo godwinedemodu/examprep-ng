@@ -98,7 +98,7 @@ function showVersions(versions) {
     const editor = v.edited_by ? v.edited_by.full_name : "An admin";
     const options = s.options.map(function (o) {
       const right = o.label === s.correct_option;
-      return `<li style="${right ? "color: #16a34a; font-weight: 700;" : ""}">${o.label}. ${escapeHtml(o.text)}${right ? " ✓" : ""}</li>`;
+      return `<li style="${right ? "color: #16a34a; font-weight: 700;" : ""}">${o.label}. ${escapeHtml(o.text)}${right ? " " + icon("checkmark") : ""}</li>`;
     }).join("");
 
     list.innerHTML += `
