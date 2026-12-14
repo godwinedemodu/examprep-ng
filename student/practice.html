@@ -17,7 +17,7 @@
       <div id="page-alert" class="alert"></div>
 
       <section id="setup" style="display: none; max-width: 620px;">
-        <a href="/student/subjects.html" style="text-decoration: none; font-size: 22px; color: #03154b; display: inline-block; margin-bottom: 12px;">←</a>
+        <a href="/student/subjects.html" style="text-decoration: none; font-size: 22px; color: #03154b; display: inline-block; margin-bottom: 12px;"><svg class="icon" aria-hidden="true"><use href="/Asset/icons.svg#arrow-back"></use></svg></a>
         <h1 class="page-title">Start a practice</h1>
         <p class="page-sub">You'll see the right answer and why after each question.</p>
 
@@ -42,14 +42,14 @@
           <input type="number" id="question-count" name="question_count" class="field" min="1" max="50" value="10" required />
 
           <p id="left-today" class="muted" style="margin-bottom: 16px;"></p>
-          <button type="submit" class="btn btn-blue">Start Practice →</button>
+          <button type="submit" class="btn btn-blue">Start Practice <svg class="icon" aria-hidden="true"><use href="/Asset/icons.svg#arrow-forward"></use></svg></button>
         </form>
       </section>
 
       <section id="runner" style="display: none;">
         <header class="card" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 20px; margin-bottom: 24px;">
           <div style="display: flex; align-items: center; gap: 16px;">
-            <a href="/student/subjects.html" style="text-decoration: none; font-size: 20px; color: #03154b;">←</a>
+            <a href="/student/subjects.html" style="text-decoration: none; font-size: 20px; color: #03154b;"><svg class="icon" aria-hidden="true"><use href="/Asset/icons.svg#arrow-back"></use></svg></a>
             <strong id="q-count">Question 1</strong>
             <span id="q-progress" class="badge"></span>
           </div>
@@ -62,8 +62,8 @@
           <div>
             <article id="feedback" class="card" style="display: none;"></article>
             <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 12px; margin-top: 20px;">
-              <button type="button" id="prev-btn" class="btn btn-outline">← Previous</button>
-              <button type="button" id="next-btn" class="btn btn-blue">Next Question →</button>
+              <button type="button" id="prev-btn" class="btn btn-outline"><svg class="icon" aria-hidden="true"><use href="/Asset/icons.svg#arrow-back"></use></svg> Previous</button>
+              <button type="button" id="next-btn" class="btn btn-blue">Next Question <svg class="icon" aria-hidden="true"><use href="/Asset/icons.svg#arrow-forward"></use></svg></button>
             </div>
           </div>
         </section>

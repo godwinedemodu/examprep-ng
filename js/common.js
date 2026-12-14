@@ -77,6 +77,13 @@ async function sendRequest(endpoint, method, body) {
   return result;
 }
 
+// Draws one of the icons in /Asset/icons.svg (Ionicons, the same set as the mobile app).
+// Use it inside innerHTML, e.g. icon("arrow-forward"). Icons take the colour and size of the text.
+function icon(name, extraClass) {
+  const cls = extraClass ? "icon " + extraClass : "icon";
+  return `<svg class="${cls}" aria-hidden="true"><use href="/Asset/icons.svg#${name}"></use></svg>`;
+}
+
 // Use this on any API text before putting it in innerHTML
 function escapeHtml(value) {
   if (value === null || value === undefined) return "";
@@ -418,11 +425,12 @@ function formatDateTime(value) {
 function setLoading(button, isLoading, loadingText) {
   if (!button) return;
   if (isLoading) {
-    button.dataset.text = button.textContent;
+    // keep the HTML so a button's icon comes back afterwards
+    button.dataset.html = button.innerHTML;
     button.textContent = loadingText || "Please wait...";
     button.disabled = true;
   } else {
-    button.textContent = button.dataset.text || button.textContent;
+    if (button.dataset.html) button.innerHTML = button.dataset.html;
     button.disabled = false;
   }
 }

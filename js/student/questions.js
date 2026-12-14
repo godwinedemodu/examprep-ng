@@ -52,7 +52,7 @@ async function loadQuestions() {
 
       const card = document.createElement("article");
       card.className = "card";
-      card.innerHTML = browseCardHtml(q, topLine, q.is_bookmarked ? "🔖 Bookmarked" : "🔖 Bookmark");
+      card.innerHTML = browseCardHtml(q, topLine, q.is_bookmarked ? icon("bookmark") + " Bookmarked" : icon("bookmark-outline") + " Bookmark");
       disableOptions(card);
       card.querySelector(".bookmark-btn").addEventListener("click", function (e) {
         toggleBookmark(q._id, e.target);

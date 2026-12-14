@@ -14,7 +14,7 @@ async function loadClasses() {
     res.data.forEach(function (c) {
       list.innerHTML += `
         <a href="/student/class.html?id=${c._id}" class="card" style="text-decoration: none; color: inherit;">
-          <div style="font-size: 28px; margin-bottom: 8px;">${c.subject ? subjectIcon(c.subject) : "🏫"}</div>
+          <div style="font-size: 28px; margin-bottom: 8px;">${c.subject ? subjectIcon(c.subject) : icon("easel-outline")}</div>
           <h2 style="font-size: 17px; margin-bottom: 4px;">${escapeHtml(c.name)}</h2>
           <p class="muted">${c.subject ? escapeHtml(c.subject.name) + " · " : ""}${escapeHtml(c.teacher.full_name)}</p>
           <p class="muted" style="margin-top: 8px;">Joined ${formatDate(c.joined_at)}</p>

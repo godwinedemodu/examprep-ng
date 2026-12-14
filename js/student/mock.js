@@ -27,7 +27,7 @@ function startTimer() {
 function tick() {
   const left = Math.round((endTime - Date.now()) / 1000);
   const box = document.getElementById("timer");
-  box.textContent = "⏱ " + formatClock(left);
+  box.innerHTML = icon("timer-outline") + " " + formatClock(left);
   box.classList.toggle("low", left <= 300);
 
   if (left <= 0) {
@@ -57,7 +57,7 @@ function showQuestion() {
 
   document.getElementById("prev-btn").disabled = current === 0;
   document.getElementById("next-btn").disabled = current === total - 1;
-  document.getElementById("flag-btn").textContent = q.is_flagged_for_review ? "Unflag" : "⚑ Flag for review";
+  document.getElementById("flag-btn").innerHTML = q.is_flagged_for_review ? icon("flag") + " Unflag" : icon("flag-outline") + " Flag for review";
   document.getElementById("clear-btn").disabled = !q.selected_option;
 
   showGrid();

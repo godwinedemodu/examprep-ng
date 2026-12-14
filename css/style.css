@@ -619,3 +619,23 @@ strong[data-skeleton] {
     animation: none;
   }
 }
+
+/* ---------- Icons (see icon() in common.js) ---------- */
+.icon {
+  width: 1.15em;
+  height: 1.15em;
+  display: inline-block;
+  vertical-align: -0.2em;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.icon-lg {
+  width: 32px;
+  height: 32px;
+}
+
+.icon-xl {
+  width: 56px;
+  height: 56px;
+}

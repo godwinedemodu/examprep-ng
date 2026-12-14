@@ -21,7 +21,7 @@ async function loadBookmarks() {
 
     list.innerHTML = "";
     if (!res.data.length) {
-      list.innerHTML = '<p class="card empty-box">No bookmarks yet. Tap 🔖 Bookmark on any question to save it here.</p>';
+      list.innerHTML = '<p class="card empty-box">No bookmarks yet. Tap ' + icon("bookmark-outline") + ' Bookmark on any question to save it here.</p>';
     }
 
     res.data.forEach(function (b) {

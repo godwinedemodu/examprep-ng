@@ -14,7 +14,7 @@ function showProfile(user) {
     ? '<span class="badge badge-green">Pro</span>'
     : '<span class="badge badge-grey">Free</span>';
   document.getElementById("plan-link").href = isPro ? "/student/manage-subscription.html" : "/student/go-premium.html";
-  document.getElementById("plan-link").textContent = isPro ? "Manage subscription" : "Go Premium →";
+  document.getElementById("plan-link").innerHTML = isPro ? "Manage subscription" : "Go Premium " + icon("arrow-forward");
 }
 
 function showUsage(usage) {
